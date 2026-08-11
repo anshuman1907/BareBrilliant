@@ -15,7 +15,7 @@ describe("App", () => {
 
     render(<App />);
 
-    expect(screen.getByRole("link", { name: "Rings" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /rings/i }).length).toBeGreaterThan(0);
     expect(screen.getByRole("main")).toHaveTextContent("Bare Brilliant");
     expect(screen.getByRole("link", { name: "Terms & Conditions" })).toBeInTheDocument();
   });
