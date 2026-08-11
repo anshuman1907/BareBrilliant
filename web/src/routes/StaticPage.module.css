@@ -1,0 +1,148 @@
+.page {
+  min-height: calc(100vh - 12rem);
+  padding: 4.5rem 1.5rem 6rem;
+  background:
+    radial-gradient(circle at top right, rgb(229 198 145 / 12%), transparent 30%),
+    radial-gradient(circle at 10% 15%, rgb(142 112 74 / 20%), transparent 24%),
+    linear-gradient(180deg, #100f0e 0%, #0a0908 45%, #070605 100%);
+}
+
+.article {
+  width: min(880px, 100%);
+  margin: 0 auto;
+  padding: 3rem;
+  border: 1px solid rgb(201 195 184 / 12%);
+  border-radius: 1.75rem;
+  background: rgb(22 20 19 / 82%);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 28%);
+}
+
+.header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid rgb(201 195 184 / 12%);
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgb(243 236 225 / 72%);
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  line-height: 0.98;
+  color: #f3ece1;
+}
+
+.updatedAt {
+  margin: 1rem 0 0;
+  color: rgb(243 236 225 / 62%);
+  font-size: 0.95rem;
+}
+
+.prose {
+  color: rgb(243 236 225 / 82%);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p {
+  margin: 0 0 1.2rem;
+}
+
+.prose h2,
+.prose h3 {
+  margin: 2.4rem 0 0.85rem;
+  font-family: var(--font-serif);
+  line-height: 1.15;
+  color: #f3ece1;
+}
+
+.prose h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.prose h3 {
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.4rem;
+  padding-left: 1.2rem;
+}
+
+.prose li + li {
+  margin-top: 0.55rem;
+}
+
+.prose strong {
+  color: #f7f1e7;
+}
+
+.prose a {
+  color: #e7d2ae;
+}
+
+.prose blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid rgb(203 161 92 / 60%);
+  border-radius: 0 1rem 1rem 0;
+  background: rgb(255 255 255 / 3%);
+  color: rgb(243 236 225 / 88%);
+}
+
+.prose .bb-callout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0 0;
+}
+
+.prose .bb-callout {
+  padding: 1.2rem;
+  border: 1px solid rgb(201 195 184 / 12%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 2%);
+}
+
+.prose .bb-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.statusMessage {
+  width: min(880px, calc(100% - 3rem));
+  margin: 4rem auto 6rem;
+  padding: 2rem;
+  border: 1px solid rgb(201 195 184 / 12%);
+  border-radius: 1.25rem;
+  background: rgb(22 20 19 / 82%);
+  color: #f3ece1;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 2rem 1rem 4rem;
+  }
+
+  .article {
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .prose .bb-callout-grid {
+    grid-template-columns: 1fr;
+  }
+}

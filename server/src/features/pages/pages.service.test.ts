@@ -16,7 +16,7 @@ describe("pages.service", () => {
   it("returns the seeded page for a known slug", async () => {
     const page = await getPageBySlug(pool, "about-us");
 
-    expect(page.title).toBe("About Us");
+    expect(page.title).toBe("Our Story");
   });
 
   it("throws NotFoundError for an unknown slug", async () => {

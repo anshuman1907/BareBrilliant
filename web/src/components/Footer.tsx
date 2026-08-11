@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import { FOOTER_LINK_GROUPS } from "../lib/staticPageLinks.js";
 import styles from "./Footer.module.css";
 
-const SOCIAL_ICONS: ReadonlyArray<{ label: string; path: string }> = [
+const SOCIAL_ICONS: ReadonlyArray<{ label: string; path: string; href?: string }> = [
   {
     label: "Instagram",
+    href: "https://www.instagram.com/barebrilliant",
     path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm5.25-1.75a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"
   },
   {
@@ -81,11 +82,25 @@ export function Footer(): ReactElement {
           <ul className={styles.social}>
             {SOCIAL_ICONS.map((icon) => (
               <li key={icon.label}>
-                <span className={styles.socialIcon} role="img" aria-label={icon.label}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={icon.path} />
-                  </svg>
-                </span>
+                {icon.href ? (
+                  <a
+                    href={icon.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.socialIcon}
+                    aria-label={icon.label}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={icon.path} />
+                    </svg>
+                  </a>
+                ) : (
+                  <span className={styles.socialIcon} role="img" aria-label={icon.label}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={icon.path} />
+                    </svg>
+                  </span>
+                )}
               </li>
             ))}
           </ul>
