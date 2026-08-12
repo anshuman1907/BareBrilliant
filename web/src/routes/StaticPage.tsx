@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { fetchJson } from "../lib/apiClient.js";
-import { ContactPage } from "./ContactPage.js";
+import { ContactPage, ContactPageSkeleton } from "./ContactPage.js";
 import styles from "./StaticPage.module.css";
 
 interface StaticPageContent {
@@ -31,7 +31,30 @@ export function StaticPage({ slug }: StaticPageProps): ReactElement {
   }
 
   if (!page) {
-    return <p className={styles.statusMessage}>Loading…</p>;
+    if (slug === "contact-us") {
+      return <ContactPageSkeleton />;
+    }
+
+    return (
+      <main className={styles.page} aria-busy="true" aria-label="Loading page">
+        <article className={`${styles.article} ${styles.loadingArticle}`}>
+          <header className={styles.header}>
+            <div className={`${styles.skeletonLine} ${styles.skeletonEyebrow}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonTitle}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonTitleShort}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonUpdatedAt}`} />
+          </header>
+          <div className={styles.prose}>
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraph}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraphShort}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonSectionTitle}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraph}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraph}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraphShort}`} />
+          </div>
+        </article>
+      </main>
+    );
   }
 
   const updatedLabel = new Intl.DateTimeFormat("en-US", {

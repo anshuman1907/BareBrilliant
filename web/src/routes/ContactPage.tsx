@@ -185,3 +185,79 @@ export function ContactPage({ page }: ContactPageProps): ReactElement {
     </main>
   );
 }
+
+export function ContactPageSkeleton(): ReactElement {
+  return (
+    <main className={styles.page} aria-busy="true" aria-label="Loading contact page">
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <div className={`${styles.skeletonLine} ${styles.skeletonEyebrow}`} />
+          <div className={`${styles.skeletonLine} ${styles.skeletonHeroTitle}`} />
+          <div className={`${styles.skeletonLine} ${styles.skeletonHeroTitleShort}`} />
+          <div className={`${styles.skeletonLine} ${styles.skeletonIntro}`} />
+          <div className={`${styles.skeletonLine} ${styles.skeletonIntroShort}`} />
+        </div>
+        <div className={styles.heroMeta}>
+          <span className={styles.skeletonPill} />
+          <span className={styles.skeletonPill} />
+          <span className={styles.skeletonPill} />
+        </div>
+      </section>
+
+      <section className={styles.grid}>
+        <article className={styles.card}>
+          <div className={styles.cardHeader}>
+            <div className={`${styles.skeletonLine} ${styles.skeletonEyebrow}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonCardTitle}`} />
+          </div>
+          <div className={styles.detailList}>
+            {Array.from({ length: 3 }).map((_, index) => (
+              <div key={index} className={styles.detailRow}>
+                <div className={styles.detailIcon} aria-hidden="true">
+                  <span className={styles.skeletonDot} />
+                </div>
+                <div>
+                  <div className={`${styles.skeletonLine} ${styles.skeletonDetailLabel}`} />
+                  <div className={`${styles.skeletonLine} ${styles.skeletonDetailValue}`} />
+                  <div className={`${styles.skeletonLine} ${styles.skeletonDetailText}`} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className={styles.livePanel}>
+            <div>
+              <div className={`${styles.skeletonLine} ${styles.skeletonLiveLabel}`} />
+              <div className={`${styles.skeletonLine} ${styles.skeletonLiveText}`} />
+            </div>
+            <div className={styles.skeletonButton} />
+          </div>
+        </article>
+
+        <article className={styles.card}>
+          <div className={styles.cardHeader}>
+            <div className={`${styles.skeletonLine} ${styles.skeletonEyebrow}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonCardTitle}`} />
+          </div>
+          <div className={styles.form}>
+            <div className={`${styles.skeletonField} ${styles.skeletonLine}`} />
+            <div className={`${styles.skeletonField} ${styles.skeletonLine}`} />
+            <div className={`${styles.skeletonField} ${styles.skeletonLine}`} />
+            <div className={`${styles.skeletonTextarea} ${styles.skeletonLine}`} />
+            <div className={styles.skeletonButton} />
+          </div>
+        </article>
+      </section>
+
+      <section className={styles.supportStrip}>
+        <div className={`${styles.skeletonLine} ${styles.skeletonEyebrow}`} />
+        <div className={`${styles.skeletonLine} ${styles.skeletonSupportTitle}`} />
+        <div className={`${styles.skeletonLine} ${styles.skeletonSupportText}`} />
+        <div className={styles.supportLinks}>
+          <span className={styles.skeletonPill} />
+          <span className={styles.skeletonPill} />
+          <span className={styles.skeletonPill} />
+        </div>
+      </section>
+    </main>
+  );
+}
