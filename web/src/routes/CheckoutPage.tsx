@@ -18,6 +18,30 @@ const EMPTY_ADDRESS: ShippingAddressInput = {
   phone: ""
 };
 
+function CheckoutPageSkeleton(): ReactElement {
+  return (
+    <main className={styles.page} aria-busy="true" aria-live="polite">
+      <div className={`${styles.skeletonBlock} ${styles.titleSkeleton}`} />
+      <div className={styles.layout}>
+        <section className={styles.formSection}>
+          <div className={`${styles.skeletonBlock} ${styles.sectionTitleSkeleton}`} />
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className={`${styles.skeletonBlock} ${styles.fieldSkeleton}`} />
+          ))}
+          <div className={`${styles.skeletonBlock} ${styles.buttonSkeleton}`} />
+        </section>
+        <aside className={styles.summary}>
+          <div className={`${styles.skeletonBlock} ${styles.sectionTitleSkeleton}`} />
+          {Array.from({ length: 3 }, (_, index) => (
+            <div key={index} className={`${styles.skeletonBlock} ${styles.summaryRowSkeleton}`} />
+          ))}
+          <div className={`${styles.skeletonBlock} ${styles.totalSkeleton}`} />
+        </aside>
+      </div>
+    </main>
+  );
+}
+
 export function CheckoutPage(): ReactElement {
   const { cart, isLoading, refresh } = useCart();
   const navigate = useNavigate();
@@ -26,11 +50,7 @@ export function CheckoutPage(): ReactElement {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   if (isLoading) {
-    return (
-      <main className={styles.page}>
-        <p>Loading…</p>
-      </main>
-    );
+    return <CheckoutPageSkeleton />;
   }
 
   if (cart.items.length === 0) {

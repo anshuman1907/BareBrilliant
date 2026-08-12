@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { HomeHero } from "../components/home/HomeHero.js";
+import { FOOTER_LINK_GROUPS } from "../lib/staticPageLinks.js";
 import {
   HOME_ABOUT_IMAGE,
   HOME_CATEGORIES,
@@ -9,42 +10,10 @@ import {
 } from "../lib/homepageData.js";
 import styles from "./HomePage.module.css";
 
-const HOME_FOOTER_GROUPS = [
-  {
-    heading: "About",
-    links: [
-      { label: "Our Story", href: "#about", isExternal: true },
-      { label: "Craftsmanship", href: "/our-story", isExternal: false },
-      { label: "Authenticity & Certification", href: "/faq", isExternal: false }
-    ]
-  },
-  {
-    heading: "Guides",
-    links: [
-      { label: "Diamond Buying Guide", href: "/diamonds", isExternal: false },
-      { label: "FAQs", href: "/faq", isExternal: false },
-      { label: "Shipping & Returns", href: "/shipping-returns", isExternal: false }
-    ]
-  },
-  {
-    heading: "Policies",
-    links: [
-      { label: "Terms & Conditions", href: "/terms-conditions", isExternal: false },
-      { label: "Privacy Policy", href: "/privacy-policy", isExternal: false }
-    ]
-  },
-  {
-    heading: "Contact",
-    links: [
-      { label: "Contact Us", href: "mailto:hello@barebrilliant.com", isExternal: true },
-      { label: "Book an Appointment", href: "/contact", isExternal: false }
-    ]
-  }
-] as const;
-
-const SOCIAL_ICONS: ReadonlyArray<{ label: string; path: string }> = [
+const SOCIAL_ICONS: ReadonlyArray<{ label: string; path: string; href?: string }> = [
   {
     label: "Instagram",
+    href: "https://www.instagram.com/barebrilliant",
     path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm5.25-1.75a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"
   },
   {
@@ -148,17 +117,13 @@ export function HomePage(): ReactElement {
 
       <footer id="contact" className={styles.footer}>
         <div className={styles.footerTop}>
-          {HOME_FOOTER_GROUPS.map((group) => (
+          {FOOTER_LINK_GROUPS.map((group) => (
             <nav key={group.heading} aria-label={group.heading} className={styles.footerGroup}>
               <h2 className={styles.footerHeading}>{group.heading}</h2>
               <ul className={styles.footerList}>
                 {group.links.map((link) => (
-                  <li key={link.label}>
-                    {link.isExternal ? (
-                      <a href={link.href}>{link.label}</a>
-                    ) : (
-                      <Link to={link.href}>{link.label}</Link>
-                    )}
+                  <li key={link.slug}>
+                    <Link to={`/${link.slug}`}>{link.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -194,7 +159,13 @@ export function HomePage(): ReactElement {
             <ul className={styles.socialList}>
               {SOCIAL_ICONS.map((icon) => (
                 <li key={icon.label}>
-                  <a href="#" className={styles.socialIcon} aria-label={icon.label}>
+                  <a
+                    href={icon.href ?? "#"}
+                    target={icon.href ? "_blank" : undefined}
+                    rel={icon.href ? "noreferrer" : undefined}
+                    className={styles.socialIcon}
+                    aria-label={icon.label}
+                  >
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d={icon.path} />
                     </svg>

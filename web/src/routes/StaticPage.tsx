@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { fetchJson } from "../lib/apiClient.js";
+import { ContactPage, ContactPageSkeleton } from "./ContactPage.js";
+import styles from "./StaticPage.module.css";
 
 interface StaticPageContent {
   slug: string;
@@ -25,17 +27,56 @@ export function StaticPage({ slug }: StaticPageProps): ReactElement {
   }, [slug]);
 
   if (hasError) {
-    return <p>This page could not be loaded.</p>;
+    return <p className={styles.statusMessage}>This page could not be loaded.</p>;
   }
 
   if (!page) {
-    return <p>Loading…</p>;
+    if (slug === "contact-us") {
+      return <ContactPageSkeleton />;
+    }
+
+    return (
+      <main className={styles.page} aria-busy="true" aria-label="Loading page">
+        <article className={`${styles.article} ${styles.loadingArticle}`}>
+          <header className={styles.header}>
+            <div className={`${styles.skeletonLine} ${styles.skeletonEyebrow}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonTitle}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonTitleShort}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonUpdatedAt}`} />
+          </header>
+          <div className={styles.prose}>
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraph}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraphShort}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonSectionTitle}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraph}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraph}`} />
+            <div className={`${styles.skeletonLine} ${styles.skeletonParagraphShort}`} />
+          </div>
+        </article>
+      </main>
+    );
+  }
+
+  const updatedLabel = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  }).format(new Date(page.updatedAt));
+
+  if (slug === "contact-us") {
+    return <ContactPage page={page} />;
   }
 
   return (
-    <article>
-      <h1>{page.title}</h1>
-      <div dangerouslySetInnerHTML={{ __html: page.contentHtml }} />
-    </article>
+    <main className={styles.page}>
+      <article className={styles.article}>
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>Bare Brilliant Journal</p>
+          <h1>{page.title}</h1>
+          <p className={styles.updatedAt}>Last updated {updatedLabel}</p>
+        </header>
+        <div className={styles.prose} dangerouslySetInnerHTML={{ __html: page.contentHtml }} />
+      </article>
+    </main>
   );
 }

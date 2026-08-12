@@ -22,6 +22,47 @@ const SHIPS_BY_BUSINESS_DAYS = 4;
 const ADD_TO_CART_FEEDBACK_MS = 1500;
 const RING_CATEGORY_SLUGS = new Set(["wedding-rings", "engagement-rings", "rings"]);
 
+function ProductPageSkeleton({
+  categoryName,
+  categorySlug
+}: {
+  categoryName: string;
+  categorySlug: string;
+}): ReactElement {
+  return (
+    <main className={styles.page} aria-busy="true" aria-live="polite">
+      <nav aria-label="breadcrumb" className={styles.breadcrumb}>
+        <Link to="/">Home</Link> / <Link to={`/${categorySlug}`}>{categoryName}</Link> / <span>Loading</span>
+      </nav>
+
+      <div className={styles.layout}>
+        <div className={styles.mediaColumn}>
+          <div className={`${styles.skeletonBlock} ${styles.gallerySkeleton}`} />
+          <div className={`${styles.skeletonPanel} ${styles.infoTableSkeleton}`} />
+        </div>
+
+        <div className={styles.details}>
+          <div className={`${styles.skeletonBlock} ${styles.titleSkeleton}`} />
+          <div className={`${styles.skeletonBlock} ${styles.priceSkeleton}`} />
+          <hr className={styles.divider} />
+          <div className={`${styles.skeletonPanel} ${styles.selectorSkeleton}`} />
+          <div className={`${styles.skeletonPanel} ${styles.selectorSkeleton}`} />
+          <div className={`${styles.skeletonPanel} ${styles.selectorSkeleton}`} />
+          <div className={`${styles.skeletonBlock} ${styles.copySkeleton}`} />
+          <div className={`${styles.skeletonBlock} ${styles.copySkeletonShort}`} />
+          <div className={`${styles.skeletonBlock} ${styles.buttonSkeleton}`} />
+          <div className={`${styles.skeletonBlock} ${styles.buttonSkeletonSecondary}`} />
+          <div className={styles.accordionSkeletonGroup}>
+            {Array.from({ length: 4 }, (_, index) => (
+              <div key={index} className={`${styles.skeletonPanel} ${styles.accordionSkeleton}`} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
 function buildInfoRows(product: ProductDetailDTO): Array<{ label: string; value: string }> {
   const rows: Array<{ label: string; value: string }> = [{ label: "Stock Number", value: product.itemId }];
   if (product.metal) rows.push({ label: "Metal", value: product.metal });
@@ -114,11 +155,7 @@ export function ProductPage(): ReactElement {
   }
 
   if (status === "loading" || !product) {
-    return (
-      <main className={styles.page}>
-        <p>Loading…</p>
-      </main>
-    );
+    return <ProductPageSkeleton categoryName={titleCaseSlug(category)} categorySlug={category} />;
   }
 
   const categoryName = titleCaseSlug(category);

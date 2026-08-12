@@ -156,8 +156,101 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.skeletonBlock,
+.skeletonPanel {
+  position: relative;
+  overflow: hidden;
+  background: rgba(228, 213, 189, 0.12);
+}
+
+.skeletonBlock::after,
+.skeletonPanel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 239, 0.18), transparent);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.gallerySkeleton {
+  aspect-ratio: 4 / 4.7;
+  border-radius: 1.5rem;
+}
+
+.infoTableSkeleton {
+  height: 11rem;
+  border-radius: 1.25rem;
+}
+
+.titleSkeleton {
+  width: 78%;
+  height: 2.75rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.priceSkeleton {
+  width: 32%;
+  height: 1.5rem;
+  border-radius: 999px;
+}
+
+.selectorSkeleton {
+  height: 4.5rem;
+  border-radius: 1rem;
+  margin-bottom: 0.875rem;
+}
+
+.copySkeleton {
+  width: 52%;
+  height: 0.9375rem;
+  border-radius: 999px;
+  margin: 0.25rem 0 0.625rem;
+}
+
+.copySkeletonShort {
+  width: 68%;
+  height: 0.875rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.buttonSkeleton,
+.buttonSkeletonSecondary {
+  width: 100%;
+  border-radius: 0.25rem;
+}
+
+.buttonSkeleton {
+  height: 3rem;
+  margin-bottom: 0.75rem;
+}
+
+.buttonSkeletonSecondary {
+  height: 2.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.accordionSkeletonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.accordionSkeleton {
+  height: 3.5rem;
+  border-radius: 0.875rem;
+}
+
 @media (max-width: 768px) {
   .layout {
     grid-template-columns: 1fr;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }

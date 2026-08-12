@@ -85,6 +85,85 @@
   gap: 2rem 1.25rem;
 }
 
+.skeletonBlock,
+.skeletonPanel {
+  position: relative;
+  overflow: hidden;
+  background: rgba(228, 213, 189, 0.12);
+}
+
+.skeletonBlock::after,
+.skeletonPanel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 239, 0.18), transparent);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.titleSkeleton {
+  width: min(24rem, 70%);
+  height: 2.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.descriptionSkeleton {
+  width: min(38rem, 92%);
+  height: 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.filtersSkeleton {
+  height: 4.75rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(228, 213, 189, 0.12);
+  margin-bottom: 1rem;
+}
+
+.resultsSkeletonRow {
+  margin-bottom: 1rem;
+}
+
+.resultsCountSkeleton {
+  width: 6rem;
+  height: 0.875rem;
+  border-radius: 999px;
+}
+
+.cardSkeleton {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardImageSkeleton {
+  aspect-ratio: 1 / 1;
+  border-radius: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.cardTitleSkeleton {
+  width: 82%;
+  height: 1rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.cardMetaSkeleton {
+  width: 55%;
+  height: 0.8125rem;
+  border-radius: 999px;
+  margin-bottom: 0.625rem;
+}
+
+.cardPriceSkeleton {
+  width: 35%;
+  height: 0.9375rem;
+  border-radius: 999px;
+}
+
 .sentinel {
   height: 1px;
 }
@@ -117,5 +196,11 @@
 
   .title {
     font-size: 1.375rem;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }

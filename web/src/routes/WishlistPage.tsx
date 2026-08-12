@@ -7,16 +7,34 @@ import styles from "./WishlistPage.module.css";
 
 const PLACEHOLDER_IMAGE = "/placeholder-product.svg";
 
+function WishlistPageSkeleton(): ReactElement {
+  return (
+    <main className={styles.page} aria-busy="true" aria-live="polite">
+      <div className={`${styles.skeletonBlock} ${styles.titleSkeleton}`} />
+      <div className={styles.grid}>
+        {Array.from({ length: 4 }, (_, index) => (
+          <article key={index} className={styles.card}>
+            <div className={`${styles.skeletonBlock} ${styles.imageSkeleton}`} />
+            <div className={`${styles.skeletonBlock} ${styles.nameSkeleton}`} />
+            <div className={`${styles.skeletonBlock} ${styles.metaSkeleton}`} />
+            <div className={`${styles.skeletonBlock} ${styles.priceSkeleton}`} />
+            <div className={styles.actions}>
+              <div className={`${styles.skeletonBlock} ${styles.actionSkeletonPrimary}`} />
+              <div className={`${styles.skeletonBlock} ${styles.actionSkeletonSecondary}`} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </main>
+  );
+}
+
 export function WishlistPage(): ReactElement {
   const { wishlist, isLoading, toggleItem } = useWishlist();
   const { addItem } = useCart();
 
   if (isLoading) {
-    return (
-      <main className={styles.page}>
-        <p>Loading…</p>
-      </main>
-    );
+    return <WishlistPageSkeleton />;
   }
 
   if (wishlist.items.length === 0) {

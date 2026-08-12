@@ -28,6 +28,34 @@ interface ActiveFilterChip {
   clearPatch: Partial<CatalogFilterState>;
 }
 
+function CatalogPageSkeleton({ categoryName }: { categoryName: string }): ReactElement {
+  return (
+    <main className={styles.page} aria-busy="true" aria-live="polite">
+      <nav aria-label="breadcrumb" className={styles.breadcrumb}>
+        <Link to="/">Home</Link> / <span>{categoryName}</span>
+      </nav>
+
+      <div className={`${styles.skeletonBlock} ${styles.titleSkeleton}`} />
+      <div className={`${styles.skeletonBlock} ${styles.descriptionSkeleton}`} />
+      <div className={`${styles.skeletonPanel} ${styles.filtersSkeleton}`} />
+      <div className={styles.resultsSkeletonRow}>
+        <div className={`${styles.skeletonBlock} ${styles.resultsCountSkeleton}`} />
+      </div>
+
+      <div className={styles.grid}>
+        {Array.from({ length: 8 }, (_, index) => (
+          <div key={index} className={styles.cardSkeleton}>
+            <div className={`${styles.skeletonBlock} ${styles.cardImageSkeleton}`} />
+            <div className={`${styles.skeletonBlock} ${styles.cardTitleSkeleton}`} />
+            <div className={`${styles.skeletonBlock} ${styles.cardMetaSkeleton}`} />
+            <div className={`${styles.skeletonBlock} ${styles.cardPriceSkeleton}`} />
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+}
+
 function buildActiveFilterChips(filters: CatalogFilterState): ActiveFilterChip[] {
   const chips: ActiveFilterChip[] = [];
 
@@ -189,6 +217,10 @@ export function CatalogPage(): ReactElement {
   const categoryName = titleCaseSlug(category);
   const activeChips = buildActiveFilterChips(filters);
 
+  if (status === "loading") {
+    return <CatalogPageSkeleton categoryName={categoryName} />;
+  }
+
   return (
     <main className={styles.page}>
       <nav aria-label="breadcrumb" className={styles.breadcrumb}>
@@ -222,8 +254,6 @@ export function CatalogPage(): ReactElement {
           </button>
         </div>
       )}
-
-      {status === "loading" && <p>Loading…</p>}
 
       {status === "ready" && meta && (
         <>

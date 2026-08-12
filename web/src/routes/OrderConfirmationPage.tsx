@@ -7,6 +7,34 @@ import styles from "./OrderConfirmationPage.module.css";
 
 type LoadStatus = "loading" | "ready" | "not-found" | "error";
 
+function OrderConfirmationSkeleton(): ReactElement {
+  return (
+    <main className={styles.page} aria-busy="true" aria-live="polite">
+      <div className={`${styles.skeletonBlock} ${styles.titleSkeleton}`} />
+      <div className={`${styles.skeletonBlock} ${styles.orderNumberSkeleton}`} />
+
+      <div className={styles.layout}>
+        <section>
+          <div className={`${styles.skeletonBlock} ${styles.sectionTitleSkeleton}`} />
+          <div className={styles.items}>
+            {Array.from({ length: 3 }, (_, index) => (
+              <div key={index} className={`${styles.skeletonBlock} ${styles.itemSkeleton}`} />
+            ))}
+          </div>
+          <div className={`${styles.skeletonBlock} ${styles.subtotalSkeleton}`} />
+        </section>
+
+        <section>
+          <div className={`${styles.skeletonBlock} ${styles.sectionTitleSkeleton}`} />
+          <div className={`${styles.skeletonBlock} ${styles.addressSkeletonLarge}`} />
+          <div className={`${styles.skeletonBlock} ${styles.addressSkeletonMedium}`} />
+          <div className={`${styles.skeletonBlock} ${styles.addressSkeletonSmall}`} />
+        </section>
+      </div>
+    </main>
+  );
+}
+
 export function OrderConfirmationPage(): ReactElement {
   const { orderId } = useParams<{ orderId: string }>();
   const [order, setOrder] = useState<OrderDTO | null>(null);
@@ -54,11 +82,7 @@ export function OrderConfirmationPage(): ReactElement {
   }
 
   if (status === "loading" || !order) {
-    return (
-      <main className={styles.page}>
-        <p>Loading…</p>
-      </main>
-    );
+    return <OrderConfirmationSkeleton />;
   }
 
   return (
