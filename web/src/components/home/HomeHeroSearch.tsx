@@ -11,7 +11,7 @@ export function HomeHeroSearch(): ReactElement {
       className={styles.searchWrap}
     >
       <div className={styles.searchField}>
-        <input type="text" placeholder="FIND YOUR PERFECT PIECE..." />
+        <input type="text" placeholder="TELL US ABOUT HER. WE'LL HELP WITH THE RING..." />
       </div>
     </motion.div>
   );

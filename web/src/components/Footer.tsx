@@ -57,7 +57,9 @@ export function Footer(): ReactElement {
 
         <div className={styles.newsletter}>
           <h2 className={styles.heading}>Stay In The Know</h2>
-          <p className={styles.newsletterCopy}>Get our latest designs, updates and offers by email.</p>
+          <p className={styles.newsletterCopy}>
+            Guides, new pieces and the occasional reminder that some things can&rsquo;t be planned.
+          </p>
           {subscribed ? (
             <p className={styles.newsletterThanks}>Thanks — we&rsquo;ll be in touch.</p>
           ) : (
@@ -108,7 +110,7 @@ export function Footer(): ReactElement {
       </div>
 
       <div className={styles.bottom}>
-        <span>&copy; {new Date().getFullYear()} Bare Brilliant</span>
+        <span>&copy; {new Date().getFullYear()} Bare Brilliant &mdash; Meant, Not Made.</span>
       </div>
     </footer>
   );

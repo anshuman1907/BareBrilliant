@@ -53,7 +53,7 @@ export function HomePage(): ReactElement {
       <section id="collections" className={styles.section}>
         <p className={styles.sectionLabel}>The Collections</p>
         <h2 className={styles.sectionTitle}>
-          Five ways to wear brilliance, each cut for a different moment.
+          Five ways to carry something that couldn&rsquo;t be manufactured.
         </h2>
         <div className={styles.collectionGrid}>
           {HOME_CATEGORIES.map((category) => (
@@ -71,23 +71,21 @@ export function HomePage(): ReactElement {
         </div>
         <div className={styles.aboutCopy}>
           <p className={styles.sectionLabel}>Our Story</p>
-          <h2 className={styles.sectionTitle}>Brilliance, bared to its simplest form.</h2>
+          <h2 className={styles.sectionTitle}>Some things can&rsquo;t be made.</h2>
           <p>
-            Bare Brilliant began with a simple belief: fine jewelry should feel personal, not
-            performative. Every piece is shaped by hand, set stone by stone, and finished until it
-            holds light the way it should.
+            Bare Brilliant began with a simple belief: the most important part of a relationship
+            can&rsquo;t be designed, optimised or ordered to specification. It can only happen. We
+            make natural-diamond jewellery for the parts of a connection nobody could have
+            planned &mdash; and for everything you deliberately choose to build after.
           </p>
-          <p>
-            No two settings leave our atelier identical, because no two people wearing them are
-            either.
-          </p>
+          <p>A ring can be designed. The reason you wanted to give it cannot. That&rsquo;s the part we build around.</p>
         </div>
       </section>
 
       <section className={styles.section}>
         <p className={styles.sectionLabel}>Featured Pieces</p>
         <h2 className={styles.sectionTitle}>
-          A closer look at the pieces people keep coming back for.
+          Pieces made for the decision you&rsquo;d already made in your head.
         </h2>
         <div className={styles.featureGrid}>
           {HOME_FEATURED_ITEMS.map((item) => (
@@ -101,7 +99,7 @@ export function HomePage(): ReactElement {
       </section>
 
       <section className={styles.section}>
-        <p className={`${styles.sectionLabel} ${styles.centeredLabel}`}>What She Wears</p>
+        <p className={`${styles.sectionLabel} ${styles.centeredLabel}`}>What They Chose</p>
         <div className={styles.testimonialGrid}>
           {HOME_TESTIMONIALS.map((testimonial) => (
             <figure key={testimonial.id} className={styles.testimonialCard}>
@@ -133,7 +131,7 @@ export function HomePage(): ReactElement {
           <section className={styles.newsletterBlock} aria-label="Newsletter">
             <h2 className={styles.footerHeading}>Stay In The Know</h2>
             <p className={styles.newsletterCopy}>
-              Get our latest designs, updates and offers by email.
+              Guides, new pieces and the occasional reminder that some things can&rsquo;t be planned.
             </p>
             {subscribed ? (
               <p className={styles.newsletterThanks}>Thanks, we&apos;ll be in touch.</p>
@@ -177,7 +175,7 @@ export function HomePage(): ReactElement {
         </div>
 
         <div className={styles.footerBottom}>
-          <span>&copy; {new Date().getFullYear()} Bare Brilliant</span>
+          <span>&copy; {new Date().getFullYear()} Bare Brilliant &mdash; Meant, Not Made.</span>
         </div>
       </footer>
     </main>

@@ -90,7 +90,7 @@ export const HOME_TESTIMONIALS: ReadonlyArray<Testimonial> = [
   {
     id: "t1",
     quote:
-      "The craftsmanship is unlike anything I have owned before. My engagement ring still catches the light exactly the way it did the day it arrived.",
+      "Nobody planned the timing of us. The ring was the one part we got to choose on purpose, and Bare Brilliant helped us get that part right.",
     name: "Meera K.",
     detail: "Bridal Collection"
   },

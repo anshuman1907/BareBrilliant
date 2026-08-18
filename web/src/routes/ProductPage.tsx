@@ -250,13 +250,17 @@ export function ProductPage(): ReactElement {
               </p>
             </Accordion>
             <Accordion title="Secure Shopping">
-              <p>Every order is protected end to end, from checkout through delivery.</p>
+              <p>Every order is protected end to end, from checkout through delivery. No fake urgency, no invented deadlines &mdash; just a clear order, honestly fulfilled.</p>
             </Accordion>
             <Accordion title="Lifetime Product Warranty">
               <p>We stand behind our products and warrant them against manufacturing defects for life.</p>
             </Accordion>
-            <Accordion title="About Fine Jewelry">
-              <p>Explore our collections to find a piece that fits any occasion, from everyday wear to milestone gifts.</p>
+            <Accordion title="Why Natural">
+              <p>
+                We choose natural diamonds because origin is part of what this house values &mdash;
+                something formed by nature becomes the object through which a deeply human promise
+                is marked.
+              </p>
             </Accordion>
           </div>
         </div>
