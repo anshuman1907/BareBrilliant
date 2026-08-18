@@ -13,6 +13,8 @@ import { MetalSwatchSelector } from "../components/MetalSwatchSelector.js";
 import { RingSizeSelector } from "../components/RingSizeSelector.js";
 import { SimilarItems } from "../components/SimilarItems.js";
 import { WishlistButton } from "../components/WishlistButton.js";
+import { NaturalDiamondInfo } from "../components/internal/NaturalDiamondInfo.js";
+import { RecordSummary } from "../components/internal/RecordSummary.js";
 import { useCart } from "../contexts/CartContext.js";
 import styles from "./ProductPage.module.css";
 
@@ -188,6 +190,7 @@ export function ProductPage(): ReactElement {
         </div>
 
         <div className={styles.details}>
+          <p className={styles.whyThisRing}>A natural diamond, set to be worn — not just given once.</p>
           <div className={styles.titleRow}>
             <h1 className={styles.title}>{product.name}</h1>
             <WishlistButton itemId={product.itemId} />
@@ -262,10 +265,14 @@ export function ProductPage(): ReactElement {
                 is marked.
               </p>
             </Accordion>
+            <Accordion title="Certification, Manufacturing &amp; The Record">
+              <RecordSummary metal={product.metal} diamondType={product.diamondType} totalCarat={product.totalCarat} />
+            </Accordion>
           </div>
         </div>
       </div>
 
+      <NaturalDiamondInfo />
       <SimilarItems categorySlug={category} excludeItemId={product.itemId} />
     </main>
   );

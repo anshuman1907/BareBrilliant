@@ -47,20 +47,23 @@ afterEach(() => {
 });
 
 describe("Header", () => {
-  it("renders the primary category navigation", () => {
+  it("renders the primary brand navigation", () => {
     renderHeader();
 
-    expect(screen.getByRole("link", { name: "Engagement Rings" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "The Proposal" })).toHaveAttribute("href", "/proposal");
+    expect(screen.getByRole("link", { name: "The Vow" })).toHaveAttribute("href", "/vow");
+    expect(screen.getByRole("link", { name: "The Chapters" })).toHaveAttribute("href", "/chapters");
+    expect(screen.getByRole("link", { name: "Private Commission" })).toHaveAttribute(
       "href",
-      "/engagement-rings"
+      "/private-commission"
     );
-    expect(screen.getByRole("link", { name: "Rings" })).toHaveAttribute("href", "/rings");
-    expect(screen.getByRole("link", { name: "Earrings" })).toHaveAttribute("href", "/earrings");
-    expect(screen.getByRole("link", { name: "Bracelets" })).toHaveAttribute("href", "/bracelets");
-    expect(screen.getByRole("link", { name: "Necklaces" })).toHaveAttribute("href", "/necklaces");
-    expect(screen.getByRole("link", { name: "Diamonds" })).toHaveAttribute("href", "/diamonds");
-    expect(screen.getByRole("link", { name: "Gemstones" })).toHaveAttribute("href", "/gemstones");
-    expect(screen.getByRole("link", { name: "Gifts" })).toHaveAttribute("href", "/gifts");
+    expect(screen.getByRole("link", { name: "Why Natural" })).toHaveAttribute("href", "/why-natural");
+    expect(screen.getByRole("link", { name: "Our House" })).toHaveAttribute("href", "/our-house");
+    expect(screen.getByRole("link", { name: "Start Your Ring" })).toHaveAttribute("href", "/start-your-ring");
+    expect(screen.getByRole("link", { name: "Inside The Proposal" })).toHaveAttribute(
+      "href",
+      "/inside-the-proposal"
+    );
   });
 
   it("links the logo back to the homepage", () => {

@@ -1,0 +1,31 @@
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.compareCard {
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background: var(--color-surface);
+}
+
+.compareCard h3 {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  margin: 0 0 0.75rem;
+}
+
+.compareCard p {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .compareGrid {
+    grid-template-columns: 1fr;
+  }
+}

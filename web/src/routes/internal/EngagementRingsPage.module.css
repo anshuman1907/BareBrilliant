@@ -1,0 +1,82 @@
+.styleRow {
+  margin-bottom: 1.5rem;
+}
+
+.styleRowLabel {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin: 0 0 0.75rem;
+}
+
+.styleChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.styleChip {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.styleChip:hover {
+  border-color: var(--color-accent);
+}
+
+.resultsCount {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 1rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 1.25rem;
+}
+
+.emptyState {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.loadMoreRow {
+  display: flex;
+  justify-content: center;
+  margin: 2.5rem 0;
+}
+
+.loadMoreButton {
+  border: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-ink);
+  border-radius: 999px;
+  padding: 0.75rem 2rem;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.loadMoreButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 0.75rem;
+  }
+}

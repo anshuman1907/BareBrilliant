@@ -1,0 +1,70 @@
+.page {
+  position: relative;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bb-page-gradient);
+}
+
+.section {
+  margin: 3.5rem 0;
+}
+
+.sectionHeading {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  margin: 0 0 0.5rem;
+}
+
+.sectionIntro {
+  max-width: 40rem;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: 1.5rem;
+}
+
+.proseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 3rem;
+}
+
+@media (max-width: 768px) {
+  .proseGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .section {
+    margin: 2.5rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .sectionHeading {
+    font-size: 1.375rem;
+  }
+}

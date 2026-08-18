@@ -1,0 +1,74 @@
+.fieldGroup {
+  margin-bottom: 1.75rem;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  margin-bottom: 0.75rem;
+}
+
+.helpText {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: -0.5rem 0 1rem;
+}
+
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+}
+
+.optionChip {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.optionChip:hover {
+  border-color: var(--color-accent);
+}
+
+.optionChipActive {
+  border-color: var(--color-accent);
+  background: rgba(201, 195, 184, 0.14);
+}
+
+.textField,
+.textArea {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.textArea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.textField:focus,
+.textArea:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 480px) {
+  .optionGrid {
+    grid-template-columns: 1fr;
+  }
+}
