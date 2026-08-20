@@ -2,7 +2,7 @@ import { useState, type ReactElement, type SyntheticEvent } from "react";
 import { Link } from "react-router-dom";
 import { buildProductPath, calculateDiscountPercent, formatPrice } from "../lib/catalogQuery.js";
 import type { ProductListItemDTO } from "../lib/catalogTypes.js";
-import { WishlistButton } from "./WishlistButton.js";
+import { ShortlistButton } from "./ShortlistButton.js";
 import styles from "./ProductCard.module.css";
 
 const PLACEHOLDER_IMAGE = "/placeholder-product.svg";
@@ -34,7 +34,7 @@ export function ProductCard({ item, categorySlug }: ProductCardProps): ReactElem
         onMouseLeave={() => setIsHovering(false)}
       >
         <div className={styles.wishlistOverlay}>
-          <WishlistButton itemId={item.itemId} />
+          <ShortlistButton itemId={item.itemId} />
         </div>
         <img
           src={displaySrc}

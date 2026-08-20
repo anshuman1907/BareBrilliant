@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { ProductCard } from "./ProductCard.js";
-import { WishlistProvider } from "../contexts/WishlistContext.js";
+import { ShortlistProvider } from "../contexts/ShortlistContext.js";
 import type { ProductListItemDTO } from "../lib/catalogTypes.js";
 
 function buildItem(overrides: Partial<ProductListItemDTO> = {}): ProductListItemDTO {
@@ -29,9 +29,9 @@ function renderCard(item: ProductListItemDTO, categorySlug = "wedding-rings"): R
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve({ items: [] }) }));
   return render(
     <MemoryRouter>
-      <WishlistProvider>
+      <ShortlistProvider>
         <ProductCard item={item} categorySlug={categorySlug} />
-      </WishlistProvider>
+      </ShortlistProvider>
     </MemoryRouter>
   );
 }
@@ -59,14 +59,14 @@ describe("ProductCard", () => {
   it("renders the formatted price", () => {
     renderCard(buildItem({ price: 2620 }));
 
-    expect(screen.getByText("$2,620")).toBeInTheDocument();
+    expect(screen.getByText("₹2,620")).toBeInTheDocument();
   });
 
   it("renders the original price struck through and a discount badge when compareAtPrice is set", () => {
     renderCard(buildItem({ price: 2620, compareAtPrice: 3200 }));
 
-    expect(screen.getByText("$3,200")).toBeInTheDocument();
-    expect(screen.getByText("$2,620")).toBeInTheDocument();
+    expect(screen.getByText("₹3,200")).toBeInTheDocument();
+    expect(screen.getByText("₹2,620")).toBeInTheDocument();
     expect(screen.getByText("-18%")).toBeInTheDocument();
   });
 
@@ -101,10 +101,10 @@ describe("ProductCard", () => {
     expect(screen.getByRole("img")).toHaveAttribute("src", "/placeholder-product.svg");
   });
 
-  it("renders a wishlist button for the item", () => {
+  it("renders a shortlist button for the item", () => {
     renderCard(buildItem());
 
-    expect(screen.getByRole("button", { name: "Add to Wishlist" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add to Shortlist" })).toBeInTheDocument();
   });
 
   it("does not render a video element before hovering, even when hoverMedia is a video", () => {

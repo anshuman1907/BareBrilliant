@@ -63,7 +63,7 @@ function renderCheckoutPage(): void {
       <CartProvider>
         <Routes>
           <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/order-confirmation/:orderId" element={<p>Confirmation page</p>} />
+          <Route path="/orders/:orderId" element={<p>Confirmation page</p>} />
         </Routes>
       </CartProvider>
     </MemoryRouter>
@@ -88,7 +88,7 @@ describe("CheckoutPage", () => {
     renderCheckoutPage();
 
     expect(await screen.findByText("Low Dome Basket Ring")).toBeInTheDocument();
-    expect(screen.getAllByText("$2,000").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("₹2,000").length).toBeGreaterThan(0);
   });
 
   it("places the order and navigates to the confirmation page on success", async () => {

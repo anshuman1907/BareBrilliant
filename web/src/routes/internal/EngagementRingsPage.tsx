@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactElement } from "react";
+import { Fragment, useEffect, useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { fetchJson } from "../../lib/apiClient.js";
 import { catalogFiltersToSearchParams } from "../../lib/catalogQuery.js";
@@ -9,12 +9,20 @@ import { Breadcrumb } from "../../components/internal/Breadcrumb.js";
 import { PageHero } from "../../components/internal/PageHero.js";
 import { NaturalDiamondInfo } from "../../components/internal/NaturalDiamondInfo.js";
 import { ConsultationCTA } from "../../components/internal/ConsultationCTA.js";
+import { CampaignSlot } from "../../components/internal/CampaignSlot.js";
+import { PRODUCT_LIST_CAMPAIGN } from "../../lib/campaigns.js";
+import { buildChatHref } from "../../lib/chatGateway.js";
 import { useDocumentMeta } from "../../lib/useDocumentMeta.js";
 import layout from "../../components/internal/EditorialLayout.module.css";
 import styles from "./EngagementRingsPage.module.css";
 
 const CATEGORY_SLUG = "engagement-rings";
 const PAGE_SIZE = 24;
+// Metal is not part of the Engagement Rings filter set — every design ships in the
+// buyer's choice of metal, so it isn't a useful narrowing control here.
+const HIDDEN_FILTER_KEYS = new Set(["metal"]);
+// Inline campaign/education slot after every 6–8 products, per the catalog spec.
+const INLINE_CAMPAIGN_AFTER_INDEX = 6;
 
 const STYLES: ReadonlyArray<{ label: string; slug: string }> = [
   { label: "Solitaire", slug: "solitaire" },
@@ -96,10 +104,9 @@ export function EngagementRingsPage(): ReactElement {
 
   return (
     <main className={layout.page}>
-      <Breadcrumb trail={[{ label: "The Proposal", to: "/proposal" }, { label: "Engagement Rings" }]} />
+      <Breadcrumb trail={[{ label: "The Proposal", to: "/the-proposal" }, { label: "Engagement Rings" }]} />
       <PageHero eyebrow="The Proposal" title="Engagement Rings">
-        Natural diamonds, built to order. Every setting below is a starting point — metal, carat and diamond
-        type can all be tailored before it's made.
+        A place to begin. Every design can move from here.
       </PageHero>
 
       <div className={styles.styleRow}>
@@ -109,7 +116,11 @@ export function EngagementRingsPage(): ReactElement {
         </p>
         <div className={styles.styleChips}>
           {STYLES.map((style) => (
-            <Link key={style.slug} to={`/start-your-ring?style=${style.slug}`} className={styles.styleChip}>
+            <Link
+              key={style.slug}
+              to={buildChatHref({ intent: "ring-guidance", source: "engagement-listing", type: style.slug })}
+              className={styles.styleChip}
+            >
               {style.label}
             </Link>
           ))}
@@ -118,7 +129,7 @@ export function EngagementRingsPage(): ReactElement {
 
       {status !== "loading" && availableFilters.length > 0 && (
         <FilterBar
-          availableFilters={availableFilters}
+          availableFilters={availableFilters.filter((filter) => !HIDDEN_FILTER_KEYS.has(filter.key))}
           filters={filters}
           onFilterChange={handleFilterChange}
           onSortChange={handleSortChange}
@@ -134,13 +145,28 @@ export function EngagementRingsPage(): ReactElement {
           </p>
           {items.length === 0 ? (
             <p className={styles.emptyState}>
-              No products match your filters yet. <Link to="/start-your-ring">Start a consultation</Link> instead
-              and we'll find one.
+              No products match your filters yet.{" "}
+              <Link to={buildChatHref({ intent: "ring-guidance", source: "engagement-listing" })}>
+                Ask Bare Brilliant
+              </Link>{" "}
+              instead and we'll find one.
             </p>
           ) : (
             <div className={styles.grid}>
-              {items.map((item) => (
-                <ProductCard key={item.itemId} item={item} categorySlug={CATEGORY_SLUG} />
+              {items.map((item, index) => (
+                <Fragment key={item.itemId}>
+                  <ProductCard item={item} categorySlug={CATEGORY_SLUG} />
+                  {index === INLINE_CAMPAIGN_AFTER_INDEX - 1 && (
+                    <div className={styles.inlineCampaignSlot}>
+                      <CampaignSlot
+                        config={PRODUCT_LIST_CAMPAIGN}
+                        ctaId="ask-bare-brilliant-inline"
+                        page="engagement-listing"
+                        variant="inline"
+                      />
+                    </div>
+                  )}
+                </Fragment>
               ))}
             </div>
           )}
@@ -156,8 +182,9 @@ export function EngagementRingsPage(): ReactElement {
 
       <NaturalDiamondInfo />
       <ConsultationCTA
-        title="Not sure where to start?"
-        body="Start Your Ring is a short, guided consultation — the person, the style, the budget — and we'll bring back a real shortlist."
+        title="Not sure what matters?"
+        body="Tell us the budget and the kind of ring you're imagining. We'll show you where the money makes a visible difference."
+        source="engagement-listing"
       />
     </main>
   );

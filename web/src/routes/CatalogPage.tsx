@@ -62,13 +62,6 @@ function buildActiveFilterChips(filters: CatalogFilterState): ActiveFilterChip[]
   if (filters.metal) {
     chips.push({ key: "metal", label: `Metal: ${filters.metal}`, clearPatch: { metal: undefined } });
   }
-  if (filters.diamondType) {
-    chips.push({
-      key: "diamondType",
-      label: `Diamond Type: ${filters.diamondType}`,
-      clearPatch: { diamondType: undefined }
-    });
-  }
   if (filters.stoneShape) {
     chips.push({
       key: "stoneShape",
@@ -229,8 +222,8 @@ export function CatalogPage(): ReactElement {
 
       <h1 className={styles.title}>Shop {categoryName}</h1>
       <p className={styles.description}>
-        Explore our {categoryName.toLowerCase()} collection, hand-finished in natural and lab-grown diamonds across
-        a range of precious metals.
+        Explore our {categoryName.toLowerCase()} collection, made to order with natural diamonds across a range of
+        precious metals.
       </p>
 
       {meta && (

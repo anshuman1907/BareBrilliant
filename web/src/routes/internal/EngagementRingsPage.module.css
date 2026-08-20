@@ -41,6 +41,10 @@
   gap: 2rem 1.25rem;
 }
 
+.inlineCampaignSlot {
+  grid-column: 1 / -1;
+}
+
 .emptyState {
   padding: 3rem 0;
   text-align: center;

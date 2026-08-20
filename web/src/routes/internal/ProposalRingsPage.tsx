@@ -1,64 +1,81 @@
 import type { ReactElement } from "react";
 import { Breadcrumb } from "../../components/internal/Breadcrumb.js";
 import { PageHero } from "../../components/internal/PageHero.js";
+import { HeroActions } from "../../components/internal/HeroActions.js";
+import { StepList, type StepListItem } from "../../components/internal/StepList.js";
 import { SectionReveal } from "../../components/internal/SectionReveal.js";
 import { LinkCard } from "../../components/internal/LinkCard.js";
-import { ConsultationCTA } from "../../components/internal/ConsultationCTA.js";
+import { buildChatHref } from "../../lib/chatGateway.js";
 import { useDocumentMeta } from "../../lib/useDocumentMeta.js";
 import layout from "../../components/internal/EditorialLayout.module.css";
+
+const POINTS: readonly StepListItem[] = [
+  {
+    number: "Now",
+    title: "The Question Now",
+    body: "Something considered and beautiful for the moment you ask — without pretending you already know every preference."
+  },
+  {
+    number: "After",
+    title: "The Decision After Yes",
+    body: "Once you have celebrated, come back together. We will design the final engagement ring around both of you."
+  },
+  {
+    number: "No Guessing",
+    title: "No Guessing The Biggest Details",
+    body: "You do not need to secretly decide the final carat, setting height, band profile and every other preference alone."
+  },
+  {
+    number: "Keep It",
+    title: "Keep The First Ring",
+    body: "The proposal ring does not have to disappear. Keep it as the ring from the actual moment, wear it separately or make it part of your story another way."
+  }
+];
 
 export function ProposalRingsPage(): ReactElement {
   useDocumentMeta(
     "Proposal Rings",
-    "How to think about the ring you propose with — placeholder, heirloom, or the final ring itself."
+    "Ask now. Choose forever together — a proposal ring that doesn't force you to guess every detail of the final engagement ring."
   );
 
   return (
     <main className={layout.page}>
-      <Breadcrumb trail={[{ label: "The Proposal", to: "/proposal" }, { label: "Proposal Rings" }]} />
-      <PageHero eyebrow="The Proposal" title="The ring you propose with doesn't have to be the last one.">
-        Some proposals happen with the final ring already chosen. Others happen with a placeholder, a family
-        piece, or nothing at all until afterward. All three are normal.
+      <Breadcrumb trail={[{ label: "The Proposal", to: "/the-proposal" }, { label: "Proposal Rings" }]} />
+      <PageHero eyebrow="The Proposal" title="Ask now. Choose forever together.">
+        A proposal ring keeps the question yours without forcing you to guess every detail of the final engagement
+        ring.
       </PageHero>
+      <HeroActions
+        page="proposal-rings"
+        primary={{ ctaId: "explore-proposal-rings", to: "/the-proposal/proposal-rings#designs", label: "Explore Proposal Rings" }}
+        secondary={{
+          ctaId: "talk-it-through",
+          to: buildChatHref({ intent: "proposal-ring", source: "proposal-rings" }),
+          label: "Talk It Through",
+          intent: "proposal-ring"
+        }}
+      />
 
       <SectionReveal className={layout.section}>
-        <h2 className={layout.sectionHeading}>Three honest ways to do it</h2>
-        <div className={layout.proseGrid}>
-          <div>
-            <h3>Propose with the final ring</h3>
-            <p>
-              You already know her style, size and preference. We build the ring in advance, sized and ready, so
-              the moment and the ring happen together.
-            </p>
-          </div>
-          <div>
-            <h3>Propose with a placeholder</h3>
-            <p>
-              A simple band stands in for the moment. The real ring — sized, set, considered — gets chosen
-              together afterward, without pressure or a countdown.
-            </p>
-          </div>
-        </div>
+        <StepList steps={POINTS} />
       </SectionReveal>
 
       <SectionReveal className={layout.section}>
-        <div className={layout.cardGrid}>
+        <div className={layout.cardGrid} id="designs">
           <LinkCard
             title="Shop Engagement Rings"
             body="Browse natural-diamond settings, ready to be built to size."
-            to="/proposal/engagement-rings"
-            linkLabel="Shop the collection"
+            to="/the-proposal/engagement-rings"
+            linkLabel="Explore Proposal Rings"
           />
           <LinkCard
-            title="Buying Without Her?"
-            body="Guidance for choosing well when the wearer isn't in the room."
-            to="/proposal/secret-proposal"
-            linkLabel="Read the guidance"
+            title="Plan It Secretly"
+            body="Buying without her? Guidance for choosing well when the wearer isn't in the room."
+            to="/the-proposal/secret-guidance"
+            linkLabel="Plan It Secretly"
           />
         </div>
       </SectionReveal>
-
-      <ConsultationCTA />
     </main>
   );
 }

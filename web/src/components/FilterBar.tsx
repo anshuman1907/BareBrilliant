@@ -9,15 +9,16 @@ interface PriceBucket {
   max?: number;
 }
 
+// Budget tiers sized for made-to-order natural-diamond engagement rings in INR.
 const PRICE_BUCKETS: PriceBucket[] = [
-  { label: `Under ${formatPrice(1000)}`, max: 999 },
-  { label: `${formatPrice(1000)} - ${formatPrice(2500)}`, min: 1000, max: 2500 },
-  { label: `${formatPrice(2500)} - ${formatPrice(5000)}`, min: 2500, max: 5000 },
-  { label: `${formatPrice(5000)} & Up`, min: 5000 }
+  { label: `Under ${formatPrice(100000)}`, max: 99999 },
+  { label: `${formatPrice(100000)} - ${formatPrice(250000)}`, min: 100000, max: 250000 },
+  { label: `${formatPrice(250000)} - ${formatPrice(500000)}`, min: 250000, max: 500000 },
+  { label: `${formatPrice(500000)} & Up`, min: 500000 }
 ];
 
 const SORT_LABELS: Record<CatalogSort, string> = {
-  "best-sellers": "Best Sellers",
+  "best-sellers": "Recommended",
   "price-asc": "Price: Low to High",
   "price-desc": "Price: High to Low"
 };
@@ -35,7 +36,6 @@ function findFilter(availableFilters: FilterOptionDTO[], key: string): FilterOpt
 
 export function FilterBar({ availableFilters, filters, onFilterChange, onSortChange }: FilterBarProps): ReactElement {
   const metalFilter = findFilter(availableFilters, "metal");
-  const diamondTypeFilter = findFilter(availableFilters, "diamondType");
   const stoneShapeFilter = findFilter(availableFilters, "stoneShape");
   const caratFilter = findFilter(availableFilters, "carat");
 
@@ -99,23 +99,6 @@ export function FilterBar({ availableFilters, filters, onFilterChange, onSortCha
             {caratFilter.values.map((value) => (
               <option key={value.value} value={value.value}>
                 {value.label} ct
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-
-      {diamondTypeFilter && (
-        <label className={styles.field}>
-          <span>Diamond Type</span>
-          <select
-            value={filters.diamondType ?? ""}
-            onChange={(event) => onFilterChange({ diamondType: event.target.value || undefined })}
-          >
-            <option value="">All Diamond Types</option>
-            {diamondTypeFilter.values.map((value) => (
-              <option key={value.value} value={value.value}>
-                {value.label}
               </option>
             ))}
           </select>

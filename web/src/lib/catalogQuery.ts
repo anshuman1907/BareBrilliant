@@ -26,7 +26,6 @@ function readSort(searchParams: URLSearchParams): CatalogSort {
 export function parseCatalogFilters(searchParams: URLSearchParams): CatalogFilterState {
   return {
     metal: readString(searchParams, "metal"),
-    diamondType: readString(searchParams, "diamondType"),
     stoneShape: readString(searchParams, "stoneShape"),
     caratMin: readNumber(searchParams, "caratMin"),
     caratMax: readNumber(searchParams, "caratMax"),
@@ -42,7 +41,6 @@ export function catalogFiltersToSearchParams(filters: CatalogFilterState): URLSe
   const params = new URLSearchParams();
 
   if (filters.metal) params.set("metal", filters.metal);
-  if (filters.diamondType) params.set("diamondType", filters.diamondType);
   if (filters.stoneShape) params.set("stoneShape", filters.stoneShape);
   if (filters.caratMin !== undefined) params.set("caratMin", String(filters.caratMin));
   if (filters.caratMax !== undefined) params.set("caratMax", String(filters.caratMax));
@@ -63,11 +61,11 @@ export function titleCaseSlug(slug: string): string {
     .join(" ");
 }
 
-// formatPrice(2620) -> "$2,620"
+// formatPrice(262000) -> "₹2,62,000"
 export function formatPrice(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     maximumFractionDigits: 0
   }).format(amount);
 }
@@ -77,7 +75,20 @@ export function calculateDiscountPercent(price: number, compareAtPrice: number):
   return Math.round(((compareAtPrice - price) / compareAtPrice) * 100);
 }
 
+// Engagement rings live under The Proposal, per the site architecture — every other
+// category keeps its flat /:category/:slugAndId path.
+const NESTED_CATEGORY_BASE_PATHS: Record<string, string> = {
+  "engagement-rings": "/the-proposal/engagement-rings"
+};
+
+// buildCategoryPath("engagement-rings") -> "/the-proposal/engagement-rings"
+// buildCategoryPath("wedding-rings") -> "/wedding-rings"
+export function buildCategoryPath(categorySlug: string): string {
+  return NESTED_CATEGORY_BASE_PATHS[categorySlug] ?? `/${categorySlug}`;
+}
+
 // buildProductPath("wedding-rings", "low-dome-basket-ring", "241257") -> "/wedding-rings/low-dome-basket-ring-item-241257"
+// buildProductPath("engagement-rings", "the-aurora", "241257") -> "/the-proposal/engagement-rings/the-aurora-item-241257"
 export function buildProductPath(categorySlug: string, productSlug: string, itemId: string): string {
-  return `/${categorySlug}/${productSlug}-item-${itemId}`;
+  return `${buildCategoryPath(categorySlug)}/${productSlug}-item-${itemId}`;
 }

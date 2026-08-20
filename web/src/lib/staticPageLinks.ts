@@ -8,21 +8,26 @@ export interface FooterLinkGroup {
   links: StaticPageLink[];
 }
 
+// Slugs in this set are rendered by a dedicated, hand-written PDF-spec page component
+// (registered explicitly in App.tsx) rather than the generic DB-backed StaticPage —
+// the PDF requires their exact copy, not arbitrary CMS content.
+const DEDICATED_PAGE_SLUGS = new Set(["craftsmanship", "the-record", "diamond-guide", "faqs", "shipping-delivery"]);
+
 export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
   {
     heading: "About",
     links: [
       { label: "Our Story", slug: "about-us" },
       { label: "Craftsmanship", slug: "craftsmanship" },
-      { label: "Authenticity & Certification", slug: "authenticity-certification" }
+      { label: "The Record", slug: "the-record" }
     ]
   },
   {
     heading: "Guides",
     links: [
-      { label: "Diamond Buying Guide", slug: "diamond-buying-guide" },
+      { label: "Diamond Guide", slug: "diamond-guide" },
       { label: "FAQs", slug: "faqs" },
-      { label: "Shipping & Returns", slug: "shipping-returns" }
+      { label: "Shipping & Delivery", slug: "shipping-delivery" }
     ]
   },
   {
@@ -41,6 +46,9 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
   }
 ];
 
-// STATIC_PAGE_LINKS is the flat, deduplicated list of every routable static page,
-// derived from FOOTER_LINK_GROUPS so route registration and footer content never drift apart.
-export const STATIC_PAGE_LINKS: StaticPageLink[] = FOOTER_LINK_GROUPS.flatMap((group) => group.links);
+// STATIC_PAGE_LINKS is the flat, deduplicated list of every DB-backed static page,
+// derived from FOOTER_LINK_GROUPS so route registration and footer content never drift
+// apart — excluding the dedicated PDF-spec pages, which App.tsx routes separately.
+export const STATIC_PAGE_LINKS: StaticPageLink[] = FOOTER_LINK_GROUPS.flatMap((group) => group.links).filter(
+  (link) => !DEDICATED_PAGE_SLUGS.has(link.slug)
+);

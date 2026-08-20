@@ -70,7 +70,7 @@ export function WhyNaturalPage(): ReactElement {
           Where applicable, natural diamonds are accompanied by independent grading documentation (such as GIA
           or IGI reports) that records the stone's characteristics. This documentation is part of what we hand
           over with every piece — see{" "}
-          <a href="/authenticity-certification">Authenticity &amp; Certification</a>.
+          <a href="/the-record">The Record</a>.
         </p>
       </SectionReveal>
 
@@ -79,16 +79,16 @@ export function WhyNaturalPage(): ReactElement {
         <p className={layout.sectionIntro}>
           Every order includes its own record — the diamond report, metal details, and manufacturing
           information kept together, the way a trustworthy record should be. We call this{" "}
-          <a href="/proposal/engagement-rings">The Record</a>.
+          <a href="/the-proposal/engagement-rings">The Record</a>.
         </p>
       </SectionReveal>
 
       <SectionReveal className={layout.section}>
         <h2 className={layout.sectionHeading}>Explore natural diamonds</h2>
         <p className={layout.sectionIntro}>
-          Every setting in <a href="/proposal/engagement-rings">The Proposal</a> is available in natural diamond.
-          If you'd rather talk it through first, <a href="/start-your-ring">Start Your Ring</a> is a shorter way
-          in.
+          Every setting in <a href="/the-proposal/engagement-rings">The Proposal</a> is available in natural diamond.
+          If you'd rather talk it through first, <a href="/chat?intent=diamond-question&source=why-natural">Talk to Bare Brilliant</a> is
+          a shorter way in.
         </p>
       </SectionReveal>
 

@@ -1,103 +1,125 @@
 import type { ReactElement } from "react";
 import { Breadcrumb } from "../../components/internal/Breadcrumb.js";
 import { PageHero } from "../../components/internal/PageHero.js";
+import { HeroActions } from "../../components/internal/HeroActions.js";
 import { SectionReveal } from "../../components/internal/SectionReveal.js";
-import { ConsultationCTA } from "../../components/internal/ConsultationCTA.js";
+import { buildChatHref } from "../../lib/chatGateway.js";
 import { useDocumentMeta } from "../../lib/useDocumentMeta.js";
 import layout from "../../components/internal/EditorialLayout.module.css";
 import styles from "./OurHousePage.module.css";
 
-const VALUES = [
-  "Truth over theatre",
-  "Person before product",
-  "Choice without pressure",
-  "Origin with meaning",
-  "Explain, don't overwhelm",
-  "Make it worthy"
+const WHAT_THAT_CHANGES = [
+  "We work only with natural diamonds.",
+  "We make around the person, not around inventory.",
+  "We explain trade-offs instead of hiding behind grades.",
+  "We do not create urgency that is not real.",
+  "We show you what you are paying for.",
+  "We make only after the decision is clear."
 ];
 
 export function OurHousePage(): ReactElement {
   useDocumentMeta(
     "Our House",
-    "Bare Brilliant is a modern natural-diamond engagement house, built on the belief that some things can't be made."
+    "Meant, not made — why Bare Brilliant exists, what that changes, and why the founder has the right to advise you."
   );
 
   return (
     <main className={layout.page}>
       <Breadcrumb trail={[{ label: "Our House" }]} />
-      <PageHero eyebrow="Our House" title="A modern natural-diamond engagement house.">
-        Human first, diamond second. Here's what that means in practice, not just in a tagline.
+      <PageHero eyebrow="Our House" title="Meant, Not Made.">
+        Some things can be designed perfectly. The reason you are here is not one of them.
       </PageHero>
+      <HeroActions
+        page="our-house"
+        primary={{
+          ctaId: "start-a-conversation",
+          to: buildChatHref({ source: "our-house" }),
+          label: "Start A Conversation"
+        }}
+        secondary={{ ctaId: "why-natural", to: "/why-natural", label: "Why Natural" }}
+      />
 
       <SectionReveal className={layout.section}>
-        <div className={styles.pillars}>
-          <div className={styles.pillar}>
-            <h2>Some Things Can't Be Made</h2>
-            <p>The most important part of a relationship can't be designed, optimised, or ordered to specification. It can only happen.</p>
-          </div>
-          <div className={styles.pillar}>
-            <h2>Meant, Not Made</h2>
-            <p>Our house signature. The ring is made — the reason you're giving it isn't. We build around that difference, not over it.</p>
-          </div>
-          <div className={styles.pillar}>
-            <h2>Forever Is A Verb</h2>
-            <p>Forever isn't a promise made once. It's chosen again, in small ways, for as long as it lasts. The ring is how you mark that you're choosing to.</p>
-          </div>
-        </div>
-      </SectionReveal>
-
-      <SectionReveal className={layout.section}>
-        <h2 className={layout.sectionHeading}>Our philosophy</h2>
+        <h2 className={layout.sectionHeading}>The Problem We Saw</h2>
         <p className={layout.sectionIntro}>
-          A ring can be designed. The reason you wanted to give it cannot. We build the part that can be
-          designed — carefully, honestly — and leave the rest to you.
+          Buying an engagement ring became strangely impersonal. One of the most emotional purchases people make
+          is often reduced to inventory, grades, discount percentages and a salesperson asking how quickly they
+          can close the order. The customer is given more information than ever and somehow feels less certain.
         </p>
       </SectionReveal>
 
       <SectionReveal className={layout.section}>
-        <h2 className={layout.sectionHeading}>How we work</h2>
-        <div className={layout.proseGrid}>
-          <div>
-            <p>
-              Every piece starts with a person, not a product code. We ask about the relationship before we ask
-              about carat weight, and we're comfortable if the first answer is "I don't know yet."
-            </p>
-          </div>
-          <div>
-            <p>
-              From there: a natural-diamond shortlist, a reason for each option, a design, and a build. Nothing
-              moves forward without you understanding why.
-            </p>
-          </div>
-        </div>
+        <h2 className={layout.sectionHeading}>What We Believe</h2>
+        <p className={layout.sectionIntro}>
+          You can manufacture an image. You can manufacture urgency. You can manufacture a perfect proposal for
+          Instagram. You can even manufacture a diamond. What you cannot manufacture is chemistry, timing or the
+          moment one person becomes different from everybody else.
+        </p>
+        <p className={styles.signature}>Meant, Not Made.</p>
       </SectionReveal>
 
       <SectionReveal className={layout.section}>
-        <h2 className={layout.sectionHeading}>Our values</h2>
+        <h2 className={layout.sectionHeading}>What That Changes</h2>
         <ul className={styles.valuesList}>
-          {VALUES.map((value) => (
-            <li key={value}>{value}</li>
+          {WHAT_THAT_CHANGES.map((line) => (
+            <li key={line}>{line}</li>
           ))}
         </ul>
       </SectionReveal>
 
       <SectionReveal className={layout.section}>
-        <h2 className={layout.sectionHeading}>Our standards</h2>
+        <div className={styles.pillars}>
+          <div className={styles.pillar}>
+            <h2>Bare</h2>
+            <p>
+              Strip away the pressure, jargon, fake urgency and things someone is trying to make you want. Start
+              with what matters.
+            </p>
+          </div>
+          <div className={styles.pillar}>
+            <h2>Brilliant</h2>
+            <p>
+              The diamond, literally. But also clarity: knowing what matters, understanding the decision and
+              seeing it clearly.
+            </p>
+          </div>
+        </div>
+      </SectionReveal>
+
+      <SectionReveal className={layout.section}>
+        <h2 className={layout.sectionHeading}>Why Bare Brilliant Exists</h2>
         <p className={layout.sectionIntro}>
-          Natural diamonds only. Certification and documentation with every order. Manufacturing you can ask
-          about. No fake urgency, no invented deadlines — a clear order, honestly fulfilled.
+          Buying a diamond has never come with more information. More certificates. More grades. More
+          comparisons. More opinions. And yet, for something this meaningful, people often walk away with
+          surprisingly little clarity.
+        </p>
+        <p className={layout.sectionIntro}>
+          Bare Brilliant began with a simple observation: the customer making one of the most important purchases
+          of their life should never be the least confident person in the room.
+        </p>
+        <p className={layout.sectionIntro}>
+          So we built the experience differently. Start with the person. Understand the ring. Explain the
+          diamond. Show the trade-offs. Recommend only what earns its place.
+        </p>
+        <p className={layout.sectionIntro}>
+          No inventory to push. No manufactured urgency. No pressure to spend more simply because you can. Just
+          better decisions around something that means a great deal.
         </p>
       </SectionReveal>
 
       <SectionReveal className={layout.section}>
-        <h2 className={layout.sectionHeading}>Consultation philosophy</h2>
-        <p className={layout.sectionIntro}>
-          You don't need to know diamonds to buy one well. Our job is to explain, not overwhelm — and to give
-          you a genuine shortlist, not a sales script.
-        </p>
+        <div className={styles.founderCard}>
+          <p className={styles.founderEyebrow}>A Note From Harsh</p>
+          <p className={styles.founderQuote}>
+            Buying a diamond has never come with more information. And yet, for something this meaningful, people
+            often walk away with surprisingly little clarity.
+          </p>
+          <p className={styles.founderName}>Harsh Pandey, Founder, Bare Brilliant</p>
+          <a href="/founder-note" className={styles.founderLink}>
+            A Note From Harsh &rarr;
+          </a>
+        </div>
       </SectionReveal>
-
-      <ConsultationCTA />
     </main>
   );
 }

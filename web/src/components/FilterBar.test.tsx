@@ -13,14 +13,6 @@ const AVAILABLE_FILTERS: FilterOptionDTO[] = [
     ]
   },
   {
-    key: "diamondType",
-    label: "Diamond Type",
-    values: [
-      { value: "Natural Diamond", label: "Natural Diamond", count: 510 },
-      { value: "Lab-Grown Diamond", label: "Lab-Grown Diamond", count: 490 }
-    ]
-  },
-  {
     key: "stoneShape",
     label: "Stone Shape",
     values: [{ value: "Round", label: "Round", count: 300 }]
@@ -51,7 +43,6 @@ describe("FilterBar", () => {
     );
 
     expect(screen.getByLabelText("Metal")).toBeInTheDocument();
-    expect(screen.getByLabelText("Diamond Type")).toBeInTheDocument();
     expect(screen.getByLabelText("Stone Shape")).toBeInTheDocument();
     expect(screen.getByLabelText("Total Carat")).toBeInTheDocument();
     expect(screen.getByLabelText("Price")).toBeInTheDocument();
@@ -113,8 +104,8 @@ describe("FilterBar", () => {
       />
     );
 
-    fireEvent.change(screen.getByLabelText("Price"), { target: { value: "5000-" } });
-    expect(onFilterChange).toHaveBeenCalledWith({ priceMin: 5000, priceMax: undefined });
+    fireEvent.change(screen.getByLabelText("Price"), { target: { value: "500000-" } });
+    expect(onFilterChange).toHaveBeenCalledWith({ priceMin: 500000, priceMax: undefined });
   });
 
   it("calls onSortChange when the sort select changes", () => {

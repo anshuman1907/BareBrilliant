@@ -30,10 +30,9 @@
   color: var(--color-muted);
 }
 
-.whyThisRing {
-  font-size: 0.8125rem;
-  font-style: italic;
-  color: var(--color-accent);
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--color-muted);
   margin: 0 0 0.75rem;
 }
 
@@ -64,7 +63,7 @@
 .title {
   font-family: var(--font-serif);
   font-size: 1.5rem;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.375rem;
 }
 
 .rating {
@@ -108,6 +107,18 @@
   border-radius: 0.25rem;
 }
 
+.madeToOrderNote {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin: 0 0 0.75rem;
+}
+
+.trustLine {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin: 0 0 1rem;
+}
+
 .divider {
   border: none;
   border-top: 1px solid var(--color-border);
@@ -124,14 +135,16 @@
   color: var(--color-ink);
 }
 
-.shippingBadges {
-  font-size: 0.75rem;
-  color: var(--color-muted);
-  margin: 0 0 1.25rem;
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
 }
 
-.addToCartButton {
-  width: 100%;
+.primaryButton {
+  flex: 1 1 auto;
+  text-align: center;
   padding: 0.9375rem;
   background: var(--color-ink);
   color: var(--bb-bg);
@@ -140,13 +153,13 @@
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.03125rem;
-  text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
-  margin-bottom: 0.75rem;
+  white-space: nowrap;
 }
 
-.consultLink {
-  display: block;
+.secondaryButton {
+  flex: 1 1 auto;
   text-align: center;
   padding: 0.875rem;
   border: 1px solid var(--color-border);
@@ -155,8 +168,51 @@
   text-decoration: none;
   font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
+  white-space: nowrap;
+}
+
+.staticSection {
+  margin: 0 0 1.5rem;
+}
+
+.staticSectionTitle {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  margin: 0 0 0.5rem;
+}
+
+.staticSectionBody {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.priceBreakupRows {
+  margin: 0 0 0.75rem;
+}
+
+.priceBreakupRows div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}
+
+.priceBreakupRows dt {
+  color: var(--color-muted);
+}
+
+.priceBreakupRows dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.accordionNote {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin: 0 0 0.75rem;
 }
 
 .accordions {

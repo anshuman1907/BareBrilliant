@@ -1,13 +1,16 @@
 import type { ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { NAV_CATEGORIES } from "../lib/navCategories.js";
-import { useCart } from "../contexts/CartContext.js";
-import { useWishlist } from "../contexts/WishlistContext.js";
+import { useShortlist } from "../contexts/ShortlistContext.js";
+import { CTA } from "./internal/CTA.js";
+import { buildChatHref } from "../lib/chatGateway.js";
 import styles from "./Header.module.css";
 
+// Logo left; house navigation centre; Shortlist + Start Your Ring right. Start Your Ring
+// is the header's primary CTA and always routes through the /chat conversation gateway —
+// there is no engineered Bare Brief page to link to in this build.
 export function Header(): ReactElement {
-  const { cart } = useCart();
-  const { wishlist } = useWishlist();
+  const { shortlist } = useShortlist();
 
   return (
     <header className={styles.header}>
@@ -24,22 +27,24 @@ export function Header(): ReactElement {
         </ul>
       </nav>
       <div className={styles.actions}>
-        <Link to="/wishlist" className={styles.actionLink} aria-label="Wishlist">
-          Wishlist
-          {wishlist.items.length > 0 && (
-            <span className={styles.badge} data-testid="wishlist-count">
-              {wishlist.items.length}
+        <Link to="/shortlist" className={styles.actionLink} aria-label="Shortlist">
+          Shortlist
+          {shortlist.items.length > 0 && (
+            <span className={styles.badge} data-testid="shortlist-count">
+              {shortlist.items.length}
             </span>
           )}
         </Link>
-        <Link to="/cart" className={styles.actionLink} aria-label="Cart">
-          Cart
-          {cart.itemCount > 0 && (
-            <span className={styles.badge} data-testid="cart-count">
-              {cart.itemCount}
-            </span>
-          )}
-        </Link>
+        <CTA
+          ctaId="start-your-ring"
+          page="global-nav"
+          variant="primary"
+          intent="proposal"
+          to={buildChatHref({ intent: "proposal", source: "global-nav" })}
+          className={styles.startRing}
+        >
+          Start Your Ring
+        </CTA>
       </div>
     </header>
   );

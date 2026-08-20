@@ -1,6 +1,13 @@
+.signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.375rem;
+  margin: 1rem 0 0;
+}
+
 .pillars {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
 }
 
@@ -30,6 +37,42 @@
   padding: 1rem 0;
   border-bottom: 1px solid var(--color-border);
   font-size: 0.9375rem;
+}
+
+.founderCard {
+  max-width: 34rem;
+  padding: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+
+.founderEyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 0.75rem;
+}
+
+.founderQuote {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.founderName {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0 0 1rem;
+}
+
+.founderLink {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
 }
 
 @media (max-width: 768px) {

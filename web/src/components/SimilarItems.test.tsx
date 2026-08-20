@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { SimilarItems } from "./SimilarItems.js";
-import { WishlistProvider } from "../contexts/WishlistContext.js";
+import { ShortlistProvider } from "../contexts/ShortlistContext.js";
 import type { CatalogResponseDTO } from "../lib/catalogTypes.js";
 
 function buildResponse(overrides: Partial<CatalogResponseDTO> = {}): CatalogResponseDTO {
@@ -63,9 +63,9 @@ describe("SimilarItems", () => {
 
     render(
       <MemoryRouter>
-        <WishlistProvider>
+        <ShortlistProvider>
           <SimilarItems categorySlug="wedding-rings" excludeItemId="241257" />
-        </WishlistProvider>
+        </ShortlistProvider>
       </MemoryRouter>
     );
 
@@ -79,9 +79,9 @@ describe("SimilarItems", () => {
 
     const { container } = render(
       <MemoryRouter>
-        <WishlistProvider>
+        <ShortlistProvider>
           <SimilarItems categorySlug="wedding-rings" excludeItemId="241257" />
-        </WishlistProvider>
+        </ShortlistProvider>
       </MemoryRouter>
     );
 

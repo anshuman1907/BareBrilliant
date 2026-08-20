@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, waitFor, fireEvent, act } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { CatalogPage } from "./CatalogPage.js";
-import { WishlistProvider } from "../contexts/WishlistContext.js";
+import { ShortlistProvider } from "../contexts/ShortlistContext.js";
 import type { CatalogResponseDTO, ProductListItemDTO } from "../lib/catalogTypes.js";
 
 function buildItem(overrides: Partial<ProductListItemDTO> = {}): ProductListItemDTO {
@@ -72,7 +72,7 @@ function mockFetchSequence(...bodies: Array<{ body: unknown; status?: number }>)
     "fetch",
     vi.fn((input: RequestInfo | URL) => {
       const url = String(input);
-      if (url.includes("/api/wishlist")) {
+      if (url.includes("/api/shortlist")) {
         return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ items: [] }) });
       }
       const { body, status = 200 } = bodies[Math.min(callIndex, bodies.length - 1)]!;
@@ -103,11 +103,11 @@ function mockFetchOnce(body: unknown, status = 200): void {
 function renderCatalogPage(initialEntry = "/wedding-rings"): void {
   render(
     <MemoryRouter initialEntries={[initialEntry]}>
-      <WishlistProvider>
+      <ShortlistProvider>
         <Routes>
           <Route path="/:category" element={<CatalogPage />} />
         </Routes>
-      </WishlistProvider>
+      </ShortlistProvider>
     </MemoryRouter>
   );
 }

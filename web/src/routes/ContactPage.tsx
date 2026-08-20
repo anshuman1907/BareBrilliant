@@ -37,7 +37,7 @@ const CONTACT_DETAILS = [
 const SUPPORT_LINKS = [
   { label: "Frequently Asked Questions", href: "/faqs" },
   { label: "Book an Appointment", href: "/book-appointment" },
-  { label: "Shipping & Returns", href: "/shipping-returns" }
+  { label: "Shipping & Delivery", href: "/shipping-delivery" }
 ] as const;
 
 export function ContactPage({ page }: ContactPageProps): ReactElement {

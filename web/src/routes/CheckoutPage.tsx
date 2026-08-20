@@ -73,7 +73,7 @@ export function CheckoutPage(): ReactElement {
     try {
       const order = await sendJson<OrderDTO>("POST", "/api/orders", { shippingAddress: address });
       await refresh();
-      navigate(`/order-confirmation/${order.orderId}`);
+      navigate(`/orders/${order.orderId}`);
     } catch {
       setSubmitError("Something went wrong placing your order. Please check your details and try again.");
       setIsSubmitting(false);

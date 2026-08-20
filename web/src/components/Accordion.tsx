@@ -5,19 +5,23 @@ interface AccordionProps {
   title: string;
   defaultOpen?: boolean;
   children: ReactNode;
+  onToggle?: (isOpen: boolean) => void;
 }
 
-export function Accordion({ title, defaultOpen = false, children }: AccordionProps): ReactElement {
+export function Accordion({ title, defaultOpen = false, children, onToggle }: AccordionProps): ReactElement {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  function handleClick(): void {
+    setIsOpen((open) => {
+      const next = !open;
+      onToggle?.(next);
+      return next;
+    });
+  }
 
   return (
     <div className={styles.section}>
-      <button
-        type="button"
-        className={styles.header}
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen((open) => !open)}
-      >
+      <button type="button" className={styles.header} aria-expanded={isOpen} onClick={handleClick}>
         <span>{title}</span>
         <span className={styles.icon} aria-hidden="true">
           {isOpen ? "−" : "+"}

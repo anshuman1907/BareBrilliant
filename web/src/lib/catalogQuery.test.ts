@@ -15,12 +15,11 @@ describe("parseCatalogFilters", () => {
 
   it("reads string filters, numeric ranges, sort and page from the URL", () => {
     const searchParams = new URLSearchParams(
-      "metal=Platinum&diamondType=Lab-Grown+Diamond&stoneShape=Round&caratMin=1&caratMax=2&priceMin=1000&priceMax=5000&q=eternity&sort=price-asc&page=3"
+      "metal=Platinum&stoneShape=Round&caratMin=1&caratMax=2&priceMin=1000&priceMax=5000&q=eternity&sort=price-asc&page=3"
     );
 
     expect(parseCatalogFilters(searchParams)).toEqual({
       metal: "Platinum",
-      diamondType: "Lab-Grown Diamond",
       stoneShape: "Round",
       caratMin: 1,
       caratMax: 2,
@@ -52,7 +51,6 @@ describe("catalogFiltersToSearchParams", () => {
     expect(params.get("metal")).toBe("Platinum");
     expect(params.get("sort")).toBe("price-desc");
     expect(params.get("page")).toBe("2");
-    expect(params.has("diamondType")).toBe(false);
   });
 });
 
@@ -67,12 +65,12 @@ describe("titleCaseSlug", () => {
 });
 
 describe("formatPrice", () => {
-  it("formatPrice(2620) -> '$2,620'", () => {
-    expect(formatPrice(2620)).toBe("$2,620");
+  it("formatPrice(262000) -> '₹2,62,000'", () => {
+    expect(formatPrice(262000)).toBe("₹2,62,000");
   });
 
-  it("formatPrice(999) -> '$999'", () => {
-    expect(formatPrice(999)).toBe("$999");
+  it("formatPrice(999) -> '₹999'", () => {
+    expect(formatPrice(999)).toBe("₹999");
   });
 });
 
@@ -80,6 +78,12 @@ describe("buildProductPath", () => {
   it("builds the trailing -item-{id} product detail path", () => {
     expect(buildProductPath("wedding-rings", "low-dome-basket-ring", "241257")).toBe(
       "/wedding-rings/low-dome-basket-ring-item-241257"
+    );
+  });
+
+  it("nests engagement rings under /the-proposal, per the site architecture", () => {
+    expect(buildProductPath("engagement-rings", "the-aurora", "241257")).toBe(
+      "/the-proposal/engagement-rings/the-aurora-item-241257"
     );
   });
 });

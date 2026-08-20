@@ -3,18 +3,14 @@ export interface NavCategory {
   slug: string;
 }
 
-// The primary internal-page nav follows the Bare Brilliant brand IA rather than
-// raw product categories. Product categories (rings, earrings, diamonds, …)
-// remain reachable from within these pages, the homepage collection grid, and
-// the footer — poetic navigation organizes the experience, it doesn't replace
-// the underlying catalog.
+// House navigation, exactly as specified: THE PROPOSAL / THE VOW / THE CHAPTERS /
+// PRIVATE COMMISSION / WHY NATURAL / OUR HOUSE. Shortlist and Start Your Ring live in
+// the header's right-hand action group, not this centre nav — see Header.tsx.
 export const NAV_CATEGORIES: NavCategory[] = [
-  { label: "The Proposal", slug: "proposal" },
-  { label: "The Vow", slug: "vow" },
-  { label: "The Chapters", slug: "chapters" },
+  { label: "The Proposal", slug: "the-proposal" },
+  { label: "The Vow", slug: "the-vow" },
+  { label: "The Chapters", slug: "the-chapters" },
   { label: "Private Commission", slug: "private-commission" },
   { label: "Why Natural", slug: "why-natural" },
-  { label: "Our House", slug: "our-house" },
-  { label: "Start Your Ring", slug: "start-your-ring" },
-  { label: "Inside The Proposal", slug: "inside-the-proposal" }
+  { label: "Our House", slug: "our-house" }
 ];

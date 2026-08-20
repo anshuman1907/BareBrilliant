@@ -64,7 +64,7 @@ describe("CartPage", () => {
 
     expect(await screen.findByText("Low Dome Basket Ring")).toBeInTheDocument();
     expect(screen.getByText("Platinum")).toBeInTheDocument();
-    expect(screen.getAllByText("$2,000").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("₹2,000").length).toBeGreaterThan(0);
   });
 
   it("updates the quantity via the API when changed", async () => {

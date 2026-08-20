@@ -1,174 +1,88 @@
-import { useState, type ReactElement } from "react";
+import type { ReactElement } from "react";
 import { Breadcrumb } from "../../components/internal/Breadcrumb.js";
 import { PageHero } from "../../components/internal/PageHero.js";
-import { GuidedFlow, type GuidedFlowStepMeta } from "../../components/internal/GuidedFlow.js";
-import { ChipSelect } from "../../components/internal/ChipSelect.js";
-import { ConfirmationScreen } from "../../components/internal/ConfirmationScreen.js";
+import { HeroActions } from "../../components/internal/HeroActions.js";
+import { StepList, type StepListItem } from "../../components/internal/StepList.js";
+import { SectionReveal } from "../../components/internal/SectionReveal.js";
+import { ConsultationCTA } from "../../components/internal/ConsultationCTA.js";
+import { buildChatHref } from "../../lib/chatGateway.js";
 import { useDocumentMeta } from "../../lib/useDocumentMeta.js";
-import fieldStyles from "../../components/internal/FlowFields.module.css";
 import layout from "../../components/internal/EditorialLayout.module.css";
 
-const STEPS: GuidedFlowStepMeta[] = [
-  { id: "about", label: "Tell us about her" },
-  { id: "style", label: "Style" },
-  { id: "metal", label: "Metal" },
-  { id: "diamond", label: "Diamond Preference" },
-  { id: "budget", label: "Budget" },
-  { id: "context", label: "Proposal Context" }
+// ONE OF ONE is design-first, on purpose: the natural diamond is introduced only in
+// step 05, after the form is resolved. There is no questionnaire here — /chat is
+// where the actual conversation happens, per the PDF's Bare-Brief-is-out-of-scope rule.
+const STEPS: readonly StepListItem[] = [
+  {
+    number: "01",
+    title: "The Story",
+    body: "Tell us who it is for, what she wears, what you have noticed and what you never want the ring to feel like."
+  },
+  {
+    number: "02",
+    title: "The Direction",
+    body: "References are welcome. Screenshots, old jewellery, architecture, another ring, a texture, even something unrelated. We look for the pattern behind what you like."
+  },
+  {
+    number: "03",
+    title: "The Sketch",
+    body: "We begin shaping silhouette, proportion, setting, band and profile before asking a diamond to solve the design for us."
+  },
+  {
+    number: "04",
+    title: "The Design",
+    body: "The chosen direction becomes a refined technical design. We adjust what looks beautiful and what needs to work physically every day."
+  },
+  {
+    number: "05",
+    title: "The Natural Diamond",
+    body: "Only now do we search for the centre stone. We look for natural diamonds whose shape, measurements, visual spread and character actually belong in the design — then explain why one earns our recommendation."
+  },
+  {
+    number: "06",
+    title: "The Creation",
+    body: "Once everything is approved, the ring moves into making, setting, finishing and final inspection."
+  }
 ];
-
-const STYLE_OPTIONS = [
-  { label: "Solitaire", value: "Solitaire" },
-  { label: "Halo", value: "Halo" },
-  { label: "Hidden Halo", value: "Hidden Halo" },
-  { label: "Three Stone", value: "Three Stone" },
-  { label: "Vintage", value: "Vintage" },
-  { label: "Modern", value: "Modern" }
-];
-
-const METAL_OPTIONS = [
-  { label: "Platinum", value: "Platinum" },
-  { label: "Yellow Gold", value: "Yellow Gold" },
-  { label: "White Gold", value: "White Gold" },
-  { label: "Rose Gold", value: "Rose Gold" }
-];
-
-const DIAMOND_OPTIONS = [
-  { label: "Round", value: "Round" },
-  { label: "Oval", value: "Oval" },
-  { label: "Cushion", value: "Cushion" },
-  { label: "Emerald", value: "Emerald" },
-  { label: "Pear", value: "Pear" },
-  { label: "No Strong Preference", value: "No Preference" }
-];
-
-const BUDGET_OPTIONS = [
-  { label: "Under $2,500", value: "Under $2,500" },
-  { label: "$2,500 – $5,000", value: "$2,500–$5,000" },
-  { label: "$5,000 – $10,000", value: "$5,000–$10,000" },
-  { label: "$10,000+", value: "$10,000+" }
-];
-
-interface CustomSolitaireForm {
-  about: string;
-  style?: string;
-  metal?: string;
-  diamond?: string;
-  budget?: string;
-  context: string;
-}
 
 export function CustomSolitairePage(): ReactElement {
   useDocumentMeta(
-    "Custom Solitaires",
-    "A guided consultation for a custom natural-diamond solitaire — built around her, not a catalogue."
+    "ONE OF ONE — Custom Rings",
+    "Start with the ring, not the stone. A design-first custom natural-diamond ring, built around the person and the story."
   );
-
-  const [stepIndex, setStepIndex] = useState(0);
-  const [completed, setCompleted] = useState(false);
-  const [form, setForm] = useState<CustomSolitaireForm>({ about: "", context: "" });
-
-  function update<Key extends keyof CustomSolitaireForm>(key: Key, value: CustomSolitaireForm[Key]): void {
-    setForm((current) => ({ ...current, [key]: value }));
-  }
-
-  const canGoNext =
-    [
-      form.about.trim().length > 0,
-      Boolean(form.style),
-      Boolean(form.metal),
-      Boolean(form.diamond),
-      Boolean(form.budget),
-      true
-    ][stepIndex] ?? false;
-
-  function handleNext(): void {
-    if (stepIndex === STEPS.length - 1) {
-      setCompleted(true);
-      return;
-    }
-    setStepIndex((index) => index + 1);
-  }
-
-  function handleBack(): void {
-    setStepIndex((index) => Math.max(0, index - 1));
-  }
 
   return (
     <main className={layout.page}>
-      <Breadcrumb trail={[{ label: "The Proposal", to: "/proposal" }, { label: "Custom Solitaires" }]} />
+      <Breadcrumb trail={[{ label: "The Proposal", to: "/the-proposal" }, { label: "ONE OF ONE" }]} />
+      <PageHero eyebrow="The Proposal · ONE OF ONE" title="Start with the ring. Not the stone.">
+        A custom Bare Brilliant ring begins with how it should feel on the hand, what it should say about the
+        person wearing it and the details that make it theirs. Once the design is right, we find the natural
+        diamond that belongs in it.
+      </PageHero>
+      <HeroActions
+        page="one-of-one"
+        primary={{
+          ctaId: "design-a-ring-with-us",
+          to: buildChatHref({ intent: "custom-ring", source: "one-of-one" }),
+          label: "Design A Ring With Us",
+          intent: "custom-ring"
+        }}
+        secondary={{ ctaId: "see-the-process", to: "/the-proposal/custom-rings#process", label: "See The Process" }}
+      />
 
-      {completed ? (
-        <ConfirmationScreen
-          eyebrow="Custom Solitaire"
-          title="Here's what we heard."
-          body="This is a preview of your consultation — nothing has been submitted yet. Book a consultation and we'll bring a real natural-diamond shortlist to the conversation."
-          summary={[
-            { label: "About Her", value: form.about || "—" },
-            { label: "Style", value: form.style ?? "—" },
-            { label: "Metal", value: form.metal ?? "—" },
-            { label: "Diamond Shape", value: form.diamond ?? "—" },
-            { label: "Budget", value: form.budget ?? "—" }
-          ]}
-        />
-      ) : (
-        <>
-          <PageHero eyebrow="The Proposal" title="Custom Solitaires">
-            A short conversation, not a form. Six steps, and you can change your mind on any of them.
-          </PageHero>
+      <SectionReveal className={layout.section}>
+        <StepList steps={STEPS} id="process" />
+      </SectionReveal>
 
-          <GuidedFlow
-            steps={STEPS}
-            currentStepIndex={stepIndex}
-            onBack={handleBack}
-            onNext={handleNext}
-            canGoNext={canGoNext}
-          >
-            {stepIndex === 0 && (
-              <div className={fieldStyles.fieldGroup}>
-                <label className={fieldStyles.fieldLabel} htmlFor="about-her">
-                  In a few words, what's she like?
-                </label>
-                <p className={fieldStyles.helpText}>Understated or bold, classic or unexpected — whatever comes to mind.</p>
-                <textarea
-                  id="about-her"
-                  className={fieldStyles.textArea}
-                  value={form.about}
-                  onChange={(event) => update("about", event.target.value)}
-                  placeholder="e.g. Minimal, wears gold every day, loves anything vintage."
-                />
-              </div>
-            )}
-            {stepIndex === 1 && (
-              <ChipSelect label="Which style is closest?" options={STYLE_OPTIONS} value={form.style} onChange={(value) => update("style", value)} />
-            )}
-            {stepIndex === 2 && (
-              <ChipSelect label="Metal" options={METAL_OPTIONS} value={form.metal} onChange={(value) => update("metal", value)} />
-            )}
-            {stepIndex === 3 && (
-              <ChipSelect label="Diamond shape" options={DIAMOND_OPTIONS} value={form.diamond} onChange={(value) => update("diamond", value)} />
-            )}
-            {stepIndex === 4 && (
-              <ChipSelect label="Budget" options={BUDGET_OPTIONS} value={form.budget} onChange={(value) => update("budget", value)} />
-            )}
-            {stepIndex === 5 && (
-              <div className={fieldStyles.fieldGroup}>
-                <label className={fieldStyles.fieldLabel} htmlFor="proposal-context">
-                  Anything about the proposal itself we should know?
-                </label>
-                <p className={fieldStyles.helpText}>Timing, sizing constraints, whether it needs to stay a secret — optional.</p>
-                <textarea
-                  id="proposal-context"
-                  className={fieldStyles.textArea}
-                  value={form.context}
-                  onChange={(event) => update("context", event.target.value)}
-                  placeholder="Optional"
-                />
-              </div>
-            )}
-          </GuidedFlow>
-        </>
-      )}
+      <ConsultationCTA
+        title="Have a screenshot? That's enough to start."
+        body="Screenshots, old jewellery, architecture, a texture, another ring — references are raw material, not rules."
+        to={buildChatHref({ intent: "custom-ring", upload: "reference", source: "one-of-one" })}
+        label="Send Us The Idea"
+        source="one-of-one"
+        ctaId="send-us-the-idea"
+        intent="custom-ring"
+      />
     </main>
   );
 }

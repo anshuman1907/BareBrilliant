@@ -17,16 +17,10 @@ describe("Footer", () => {
 
     expect(screen.getByRole("link", { name: "Our Story" })).toHaveAttribute("href", "/about-us");
     expect(screen.getByRole("link", { name: "Craftsmanship" })).toHaveAttribute("href", "/craftsmanship");
-    expect(screen.getByRole("link", { name: "Authenticity & Certification" })).toHaveAttribute(
-      "href",
-      "/authenticity-certification"
-    );
-    expect(screen.getByRole("link", { name: "Diamond Buying Guide" })).toHaveAttribute(
-      "href",
-      "/diamond-buying-guide"
-    );
+    expect(screen.getByRole("link", { name: "The Record" })).toHaveAttribute("href", "/the-record");
+    expect(screen.getByRole("link", { name: "Diamond Guide" })).toHaveAttribute("href", "/diamond-guide");
     expect(screen.getByRole("link", { name: "FAQs" })).toHaveAttribute("href", "/faqs");
-    expect(screen.getByRole("link", { name: "Shipping & Returns" })).toHaveAttribute("href", "/shipping-returns");
+    expect(screen.getByRole("link", { name: "Shipping & Delivery" })).toHaveAttribute("href", "/shipping-delivery");
     expect(screen.getByRole("link", { name: "Terms & Conditions" })).toHaveAttribute("href", "/terms-conditions");
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy-policy");
     expect(screen.getByRole("link", { name: "Contact Us" })).toHaveAttribute("href", "/contact-us");

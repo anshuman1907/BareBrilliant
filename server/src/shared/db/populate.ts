@@ -6,7 +6,9 @@ import { getDemoSeedPath } from "./paths.js";
 
 const APP_TABLES = [
   "public.cart_item",
-  "public.wishlist_item",
+  "public.shortlist_item",
+  "public.micro_lead",
+  "public.order_draft",
   "public.customer_order_item",
   "public.customer_order",
   "public.customer_session",

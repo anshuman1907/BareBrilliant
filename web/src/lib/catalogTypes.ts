@@ -2,7 +2,6 @@ export type CatalogSort = "best-sellers" | "price-asc" | "price-desc";
 
 export interface CatalogFilterState {
   metal?: string;
-  diamondType?: string;
   stoneShape?: string;
   caratMin?: number;
   caratMax?: number;

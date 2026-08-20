@@ -2,8 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { ProductPage } from "./ProductPage.js";
-import { CartProvider } from "../contexts/CartContext.js";
-import { WishlistProvider } from "../contexts/WishlistContext.js";
+import { ShortlistProvider } from "../contexts/ShortlistContext.js";
 import type { ProductDetailDTO } from "../lib/productTypes.js";
 
 function buildProduct(overrides: Partial<ProductDetailDTO> = {}): ProductDetailDTO {
@@ -27,9 +26,8 @@ function buildProduct(overrides: Partial<ProductDetailDTO> = {}): ProductDetailD
   };
 }
 
-const EMPTY_CART = { items: [], itemCount: 0, subtotal: 0 };
-const EMPTY_WISHLIST = { items: [] };
-const WISHLIST_WITH_241257 = {
+const EMPTY_SHORTLIST = { items: [] };
+const SHORTLIST_WITH_241257 = {
   items: [
     {
       itemId: "241257",
@@ -60,15 +58,12 @@ function mockFetchOnce(productBody: unknown, productStatus = 200): void {
       if (url.includes("/api/products/")) {
         return Promise.resolve(jsonResponse(productBody, productStatus));
       }
-      if (url.includes("/api/cart")) {
-        return Promise.resolve(jsonResponse(EMPTY_CART));
-      }
-      if (url.includes("/api/wishlist/items")) {
+      if (url.includes("/api/shortlist/items")) {
         const method = init?.method ?? "GET";
-        return Promise.resolve(jsonResponse(method === "DELETE" ? EMPTY_WISHLIST : WISHLIST_WITH_241257));
+        return Promise.resolve(jsonResponse(method === "DELETE" ? EMPTY_SHORTLIST : SHORTLIST_WITH_241257));
       }
-      if (url.includes("/api/wishlist")) {
-        return Promise.resolve(jsonResponse(EMPTY_WISHLIST));
+      if (url.includes("/api/shortlist")) {
+        return Promise.resolve(jsonResponse(EMPTY_SHORTLIST));
       }
       return Promise.resolve(jsonResponse({}));
     })
@@ -78,13 +73,11 @@ function mockFetchOnce(productBody: unknown, productStatus = 200): void {
 function renderProductPage(initialEntry: string): void {
   render(
     <MemoryRouter initialEntries={[initialEntry]}>
-      <CartProvider>
-        <WishlistProvider>
-          <Routes>
-            <Route path="/:category/:slugAndId" element={<ProductPage />} />
-          </Routes>
-        </WishlistProvider>
-      </CartProvider>
+      <ShortlistProvider>
+        <Routes>
+          <Route path="/:category/:slugAndId" element={<ProductPage />} />
+        </Routes>
+      </ShortlistProvider>
     </MemoryRouter>
   );
 }
@@ -99,16 +92,16 @@ describe("ProductPage", () => {
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
 
     expect(
-      await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" })
+      await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" })
     ).toBeInTheDocument();
-    expect(screen.getByText("$2,620")).toBeInTheDocument();
+    expect(screen.getByText("From ₹2,620")).toBeInTheDocument();
   });
 
   it("renders a paused, looping, controls-free video tile when the product has one", async () => {
     mockFetchOnce(buildProduct({ video: "https://example.com/clip.mp4" }));
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
 
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
 
     const video = document.querySelector("video");
     expect(video).not.toBeNull();
@@ -122,7 +115,7 @@ describe("ProductPage", () => {
     mockFetchOnce(buildProduct({ video: null }));
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
 
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
     expect(document.querySelector("video")).toBeNull();
   });
 
@@ -130,8 +123,8 @@ describe("ProductPage", () => {
     mockFetchOnce(buildProduct({ price: 2620, compareAtPrice: 3200 }));
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
 
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
-    expect(screen.getByText("$3,200")).toBeInTheDocument();
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    expect(screen.getByText("₹3,200")).toBeInTheDocument();
     expect(screen.getByText("-18%")).toBeInTheDocument();
   });
 
@@ -153,7 +146,7 @@ describe("ProductPage", () => {
     mockFetchOnce(buildProduct({ siblingVariants: [] }));
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
 
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
     expect(screen.queryByLabelText("Total Carat Weight")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "14K White Gold" })).not.toBeInTheDocument();
   });
@@ -162,7 +155,7 @@ describe("ProductPage", () => {
     mockFetchOnce(buildProduct());
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
 
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
     expect(screen.getByLabelText("Ring Size:")).toBeInTheDocument();
   });
 
@@ -170,7 +163,7 @@ describe("ProductPage", () => {
     mockFetchOnce(buildProduct());
     renderProductPage("/earrings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
 
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
     expect(screen.queryByLabelText("Ring Size:")).not.toBeInTheDocument();
   });
 
@@ -192,7 +185,7 @@ describe("ProductPage", () => {
       })
     );
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
 
     fireEvent.click(screen.getByRole("button", { name: "Platinum" }));
 
@@ -202,28 +195,38 @@ describe("ProductPage", () => {
     });
   });
 
-  it("toggles the wishlist button and shows Add to Cart feedback", async () => {
+  it("toggles the shortlist button", async () => {
     mockFetchOnce(buildProduct());
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
 
-    fireEvent.click(screen.getByRole("button", { name: "Add to Wishlist" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add to Shortlist" }));
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Add to Wishlist" })).toHaveAttribute("aria-pressed", "true")
+      expect(screen.getByRole("button", { name: "Add to Shortlist" })).toHaveAttribute("aria-pressed", "true")
     );
-
-    fireEvent.click(screen.getByRole("button", { name: "Add to Cart" }));
-    expect(screen.getByRole("button", { name: "Added ✓" })).toBeInTheDocument();
   });
 
-  it("expands the Product Details accordion on click", async () => {
+  it("routes Start With This Design and Help Me Choose The Diamond through /chat with design context", async () => {
     mockFetchOnce(buildProduct());
     renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
-    await screen.findByRole("heading", { name: "Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
 
-    expect(screen.getByText(/free shipping, a complimentary appraisal/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Start With This Design" })).toHaveAttribute(
+      "href",
+      "/chat?intent=proposal&source=product-detail&design=low-dome-basket-lab-grown-diamond-eternity-ring"
+    );
+    expect(screen.getByRole("link", { name: "Help Me Choose The Diamond" })).toHaveAttribute(
+      "href",
+      "/chat?intent=diamond-guidance&design=low-dome-basket-lab-grown-diamond-eternity-ring"
+    );
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: "Product Details" }));
-    expect(screen.getByText(/finished with hand-set craftsmanship/i)).toBeInTheDocument();
+  it("expands the What Comes With It accordion on click", async () => {
+    mockFetchOnce(buildProduct());
+    renderProductPage("/wedding-rings/low-dome-basket-lab-grown-diamond-eternity-ring-item-241257");
+    await screen.findByRole("heading", { name: "The Low Dome Basket Lab-Grown Diamond Eternity Ring" });
+
+    fireEvent.click(screen.getByRole("button", { name: "What Comes With It" }));
+    expect(screen.getByText(/gia report for the applicable centre solitaire/i)).toBeInTheDocument();
   });
 });

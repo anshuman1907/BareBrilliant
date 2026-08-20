@@ -48,14 +48,14 @@ export function InsideTheProposalPage(): ReactElement {
             eyebrow="Discreet"
             title="Secret Proposal Guidance"
             body="Buying without her? Start here for a guided, reassuring process."
-            to="/proposal/secret-proposal"
+            to="/the-proposal/secret-guidance"
             linkLabel="Get guidance"
           />
           <LinkCard
             eyebrow="What's Next"
             title="The Vow"
             body="Once the proposal becomes an engagement, here's where the story continues."
-            to="/vow"
+            to="/the-vow"
             linkLabel="See The Vow"
           />
         </div>
