@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { fetchJson } from "../lib/apiClient.js";
-import { ContactPage, ContactPageSkeleton } from "./ContactPage.js";
 import styles from "./StaticPage.module.css";
 
 interface StaticPageContent {
@@ -31,10 +30,6 @@ export function StaticPage({ slug }: StaticPageProps): ReactElement {
   }
 
   if (!page) {
-    if (slug === "contact-us") {
-      return <ContactPageSkeleton />;
-    }
-
     return (
       <main className={styles.page} aria-busy="true" aria-label="Loading page">
         <article className={`${styles.article} ${styles.loadingArticle}`}>
@@ -62,10 +57,6 @@ export function StaticPage({ slug }: StaticPageProps): ReactElement {
     day: "numeric",
     year: "numeric"
   }).format(new Date(page.updatedAt));
-
-  if (slug === "contact-us") {
-    return <ContactPage page={page} />;
-  }
 
   return (
     <main className={styles.page}>

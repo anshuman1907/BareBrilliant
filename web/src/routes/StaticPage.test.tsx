@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { render, screen, waitFor } from "@testing-library/react";
 import { StaticPage } from "./StaticPage.js";
 
 afterEach(() => {
@@ -39,40 +38,5 @@ describe("StaticPage", () => {
     await waitFor(() => {
       expect(screen.getByText(/could not be loaded/i)).toBeInTheDocument();
     });
-  });
-
-  it("renders the dedicated contact layout and submits the inquiry form", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: () =>
-          Promise.resolve({
-            slug: "contact-us",
-            title: "Contact Us",
-            contentHtml: "<p>Placeholder contact us content.</p>",
-            updatedAt: "2026-08-11T00:00:00.000Z"
-          })
-      })
-    );
-
-    render(
-      <MemoryRouter>
-        <StaticPage slug="contact-us" />
-      </MemoryRouter>
-    );
-
-    await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "Contact Us" })).toBeInTheDocument();
-    });
-
-    fireEvent.change(screen.getByPlaceholderText("Name"), { target: { value: "Anshuman" } });
-    fireEvent.change(screen.getByPlaceholderText("Email"), { target: { value: "anshuman@example.com" } });
-    fireEvent.change(screen.getByPlaceholderText("Tell us what you are looking for"), {
-      target: { value: "Need help selecting an anniversary ring." }
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Request Guidance" }));
-
-    expect(screen.getByText(/request received/i)).toBeInTheDocument();
   });
 });

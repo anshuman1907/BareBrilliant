@@ -48,6 +48,15 @@
   gap: 2rem 3rem;
 }
 
+.legalNote {
+  max-width: 40rem;
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin: 1rem 0 0;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;

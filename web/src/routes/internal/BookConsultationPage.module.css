@@ -1,0 +1,112 @@
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.typeCard {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.typeCardSelected {
+  border-color: var(--color-ink);
+}
+
+.typeDuration {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 0.5rem;
+}
+
+.typeTitle {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+}
+
+.typeBody {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.calendar {
+  margin-bottom: 2.5rem;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.625rem;
+}
+
+.slot {
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.slotSelected {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--bb-bg);
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 26rem;
+}
+
+.form input {
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+}
+
+.form button {
+  padding: 0.875rem;
+  border-radius: 0.375rem;
+  border: none;
+  background: var(--color-ink);
+  color: var(--bb-bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.confirmation {
+  padding: 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  max-width: 26rem;
+}
+
+@media (max-width: 768px) {
+  .typeGrid {
+    grid-template-columns: 1fr;
+  }
+}

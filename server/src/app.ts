@@ -9,6 +9,7 @@ import { ordersRoutes } from "./features/orders/orders.routes.js";
 import { geocodeRoutes } from "./features/geocode/geocode.routes.js";
 import { leadsRoutes } from "./features/leads/leads.routes.js";
 import { orderDraftsRoutes } from "./features/orderDrafts/orderDrafts.routes.js";
+import { consultationsRoutes } from "./features/consultations/consultations.routes.js";
 import { attachSessionToken } from "./shared/session/sessionCookie.js";
 import { errorHandler } from "./shared/http/errorHandler.js";
 
@@ -31,6 +32,7 @@ export function createApp(): Express {
   app.use("/api/geocode", geocodeRoutes);
   app.use("/api/leads", leadsRoutes);
   app.use("/api/order-drafts", orderDraftsRoutes);
+  app.use("/api/consultations", consultationsRoutes);
 
   app.use(errorHandler);
 

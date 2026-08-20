@@ -9,6 +9,7 @@ const APP_TABLES = [
   "public.shortlist_item",
   "public.micro_lead",
   "public.order_draft",
+  "public.consultation",
   "public.customer_order_item",
   "public.customer_order",
   "public.customer_session",

@@ -31,6 +31,15 @@ import { TheRecordPage } from "./routes/internal/TheRecordPage.js";
 import { DiamondGuidePage } from "./routes/internal/DiamondGuidePage.js";
 import { FaqsPage } from "./routes/internal/FaqsPage.js";
 import { ShippingDeliveryPage } from "./routes/internal/ShippingDeliveryPage.js";
+import { TalkToUsPage } from "./routes/internal/TalkToUsPage.js";
+import { BookConsultationPage } from "./routes/internal/BookConsultationPage.js";
+import { AftercarePage } from "./routes/internal/AftercarePage.js";
+import { BuybackExchangePage } from "./routes/internal/BuybackExchangePage.js";
+import { ReturnsPage } from "./routes/internal/ReturnsPage.js";
+import { WarrantyResizingPage } from "./routes/internal/WarrantyResizingPage.js";
+import { PrivacyPage } from "./routes/internal/PrivacyPage.js";
+import { TermsPage } from "./routes/internal/TermsPage.js";
+import { ClientCarePage } from "./routes/internal/ClientCarePage.js";
 import { STATIC_PAGE_LINKS } from "./lib/staticPageLinks.js";
 import { CartProvider } from "./contexts/CartContext.js";
 import { ShortlistProvider } from "./contexts/ShortlistContext.js";
@@ -89,11 +98,24 @@ function AppShell(): ReactElement {
         <Route path="/diamond-guide" element={<DiamondGuidePage />} />
         <Route path="/faqs" element={<FaqsPage />} />
         <Route path="/shipping-delivery" element={<ShippingDeliveryPage />} />
+        <Route path="/talk-to-us" element={<TalkToUsPage />} />
+        <Route path="/book-consultation" element={<BookConsultationPage />} />
+        <Route path="/aftercare" element={<AftercarePage />} />
+        <Route path="/buyback-exchange" element={<BuybackExchangePage />} />
+        <Route path="/returns" element={<ReturnsPage />} />
+        <Route path="/warranty-resizing" element={<WarrantyResizingPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/client-care" element={<ClientCarePage />} />
 
         {/* Superseded by the dedicated pages above — kept so old links still resolve. */}
         <Route path="/diamond-buying-guide" element={<Navigate to="/diamond-guide" replace />} />
         <Route path="/authenticity-certification" element={<Navigate to="/the-record" replace />} />
         <Route path="/shipping-returns" element={<Navigate to="/shipping-delivery" replace />} />
+        <Route path="/contact-us" element={<Navigate to="/talk-to-us" replace />} />
+        <Route path="/book-appointment" element={<Navigate to="/book-consultation" replace />} />
+        <Route path="/terms-conditions" element={<Navigate to="/terms" replace />} />
+        <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
 
         {/* Not part of the PDF site architecture — kept reachable, unlinked from nav. */}
         <Route path="/inside-the-proposal" element={<InsideTheProposalPage />} />

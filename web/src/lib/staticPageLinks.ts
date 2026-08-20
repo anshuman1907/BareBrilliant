@@ -11,7 +11,21 @@ export interface FooterLinkGroup {
 // Slugs in this set are rendered by a dedicated, hand-written PDF-spec page component
 // (registered explicitly in App.tsx) rather than the generic DB-backed StaticPage —
 // the PDF requires their exact copy, not arbitrary CMS content.
-const DEDICATED_PAGE_SLUGS = new Set(["craftsmanship", "the-record", "diamond-guide", "faqs", "shipping-delivery"]);
+const DEDICATED_PAGE_SLUGS = new Set([
+  "craftsmanship",
+  "the-record",
+  "diamond-guide",
+  "faqs",
+  "shipping-delivery",
+  "talk-to-us",
+  "book-consultation",
+  "aftercare",
+  "buyback-exchange",
+  "returns",
+  "warranty-resizing",
+  "privacy",
+  "terms"
+]);
 
 export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
   {
@@ -31,17 +45,26 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
     ]
   },
   {
+    heading: "Client Care",
+    links: [
+      { label: "Aftercare", slug: "aftercare" },
+      { label: "Buyback & Exchange", slug: "buyback-exchange" },
+      { label: "Returns", slug: "returns" },
+      { label: "Warranty & Resizing", slug: "warranty-resizing" }
+    ]
+  },
+  {
     heading: "Policies",
     links: [
-      { label: "Terms & Conditions", slug: "terms-conditions" },
-      { label: "Privacy Policy", slug: "privacy-policy" }
+      { label: "Terms & Conditions", slug: "terms" },
+      { label: "Privacy", slug: "privacy" }
     ]
   },
   {
     heading: "Contact",
     links: [
-      { label: "Contact Us", slug: "contact-us" },
-      { label: "Book an Appointment", slug: "book-appointment" }
+      { label: "Talk to Bare Brilliant", slug: "talk-to-us" },
+      { label: "Book a Consultation", slug: "book-consultation" }
     ]
   }
 ];

@@ -21,10 +21,14 @@ describe("Footer", () => {
     expect(screen.getByRole("link", { name: "Diamond Guide" })).toHaveAttribute("href", "/diamond-guide");
     expect(screen.getByRole("link", { name: "FAQs" })).toHaveAttribute("href", "/faqs");
     expect(screen.getByRole("link", { name: "Shipping & Delivery" })).toHaveAttribute("href", "/shipping-delivery");
-    expect(screen.getByRole("link", { name: "Terms & Conditions" })).toHaveAttribute("href", "/terms-conditions");
-    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy-policy");
-    expect(screen.getByRole("link", { name: "Contact Us" })).toHaveAttribute("href", "/contact-us");
-    expect(screen.getByRole("link", { name: "Book an Appointment" })).toHaveAttribute("href", "/book-appointment");
+    expect(screen.getByRole("link", { name: "Aftercare" })).toHaveAttribute("href", "/aftercare");
+    expect(screen.getByRole("link", { name: "Buyback & Exchange" })).toHaveAttribute("href", "/buyback-exchange");
+    expect(screen.getByRole("link", { name: "Returns" })).toHaveAttribute("href", "/returns");
+    expect(screen.getByRole("link", { name: "Warranty & Resizing" })).toHaveAttribute("href", "/warranty-resizing");
+    expect(screen.getByRole("link", { name: "Terms & Conditions" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("link", { name: "Talk to Bare Brilliant" })).toHaveAttribute("href", "/talk-to-us");
+    expect(screen.getByRole("link", { name: "Book a Consultation" })).toHaveAttribute("href", "/book-consultation");
   });
 
   it("renders a heading for every link group", () => {
@@ -32,6 +36,7 @@ describe("Footer", () => {
 
     expect(screen.getByRole("heading", { name: "About" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Guides" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Client Care" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Policies" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Contact" })).toBeInTheDocument();
   });
@@ -39,7 +44,7 @@ describe("Footer", () => {
   it("shows a copyright line", () => {
     renderFooter();
 
-    expect(screen.getByText(/Bare Brilliant/)).toBeInTheDocument();
+    expect(screen.getByText(/Meant, Not Made/)).toBeInTheDocument();
   });
 
   it("shows a thank-you message after submitting the newsletter form with an email", () => {
